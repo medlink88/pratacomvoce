@@ -1,0 +1,31 @@
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--space-lg);
+    width: 100%;
+}
+
+.scene {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    padding: var(--space-2xl) 0;
+    transition: background-color var(--transition-slow);
+}
+
+.scene-dark {
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-dark);
+}
+
+.scene-light {
+    background-color: var(--color-bg-cream);
+    color: var(--color-text-light);
+}
+
+.scene-content {
+    position: relative;
+    z-index: 2;
+}

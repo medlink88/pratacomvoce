@@ -1,0 +1,48 @@
+:root {
+    /* Colors - Light Theme (Cream & Off-white) */
+    --color-bg-cream: #fdfcfb;
+    --color-bg-white: #ffffff;
+    --color-text-light: #1f2328;
+    --color-text-muted-light: #59636e;
+    
+    /* Colors - Dark Theme (Deep Blue / Prata) */
+    --color-bg-dark: #09121a;
+    --color-bg-dark-accent: #111f2c;
+    --color-text-dark: #ffffff;
+    --color-text-muted-dark: #a0aec0;
+
+    /* Prata Accents */
+    --color-prata-blue: #004d80;
+    --color-prata-gold: #b6aa59;
+    --color-accent-light: rgba(0, 77, 128, 0.05);
+
+    /* Typography */
+    --font-primary: 'Inter', sans-serif;
+    --font-editorial: 'Playfair Display', serif;
+
+    /* UI System - Shadows & Radii */
+    --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.04);
+    --shadow-strong: 0 22px 40px rgba(0, 77, 128, 0.12);
+    --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.1);
+    --radius-pill: 999px;
+    --radius-card: 24px;
+    --radius-card-lg: 32px;
+
+    /* Animations */
+    --transition-fast: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+    --transition-very-slow: 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+    
+    /* Spacing */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 32px;
+    --space-xl: 64px;
+    --space-2xl: 128px;
+    --space-3xl: 192px;
+
+    /* Prata Accent Aliases */
+    --color-prata-accent: #004d80;
+    --color-prata-dark-bg: #04101a;
+}

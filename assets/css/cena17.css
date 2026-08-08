@@ -1,0 +1,217 @@
+/* ============================================================
+   CENA 17 — INVESTIMENTO
+   ============================================================ */
+
+.c17-section {
+    background: linear-gradient(to bottom, #ffffff 0%, #f4f8fb 100%);
+    padding: 100px 0 80px;
+    position: relative;
+    border-top: 1px solid rgba(0, 77, 128, 0.03);
+}
+
+.c17-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ─── Header ────────────────────────────────────────────────── */
+.c17-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 50px;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.c17-section.is-visible .c17-header { opacity: 1; transform: translateY(0); }
+
+.c17-eyebrow {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: #7a8694;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+}
+
+.c17-title {
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 700;
+    color: #0d1b2a;
+    line-height: 1.2;
+    margin-bottom: 16px;
+}
+
+.c17-subtitle {
+    font-size: 0.95rem;
+    color: #59636e;
+    line-height: 1.5;
+}
+
+/* ─── Valor de Referência (Âncora) ──────────────────────────── */
+.c17-anchor-block {
+    text-align: center;
+    margin-bottom: 60px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.5s ease 0.1s, transform 0.5s ease 0.1s;
+}
+.c17-section.is-visible .c17-anchor-block { opacity: 1; transform: translateY(0); }
+
+.c17-anchor-label {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: #7a8694;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.c17-anchor-value {
+    font-size: clamp(3rem, 6vw, 4.5rem);
+    font-weight: 700;
+    color: #004d80;
+    line-height: 1;
+    margin-bottom: 8px;
+    font-family: 'Playfair Display', serif;
+}
+
+.c17-anchor-sub {
+    font-size: 0.85rem;
+    color: #59636e;
+}
+
+/* ─── Divisor ───────────────────────────────────────────────── */
+.c17-divider {
+    width: 60px;
+    height: 1px;
+    background: rgba(0,77,128,0.2);
+    margin: 0 auto 50px;
+    opacity: 0;
+    transition: opacity 0.5s ease 0.2s;
+}
+.c17-section.is-visible .c17-divider { opacity: 1; }
+
+/* ─── Condições de Contratação ──────────────────────────────── */
+.c17-conditions-block {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.5s ease 0.3s, transform 0.5s ease 0.3s;
+}
+.c17-section.is-visible .c17-conditions-block { opacity: 1; transform: translateY(0); }
+
+.c17-conditions-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 24px;
+}
+
+/* Tipografia Estrutural (Sem estética de Card) */
+.c17-cond-item {
+    padding: 20px 24px;
+    border-left: 1px solid rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.c17-cond-item.highlight {
+    background: rgba(0,77,128,0.03);
+    border-left: 2px solid #004d80;
+    border-radius: 0 8px 8px 0;
+}
+
+.c17-badge-highlight {
+    font-size: 0.6rem;
+    font-weight: 700;
+    color: #004d80;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+}
+
+.c17-ci-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #1a2634;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.c17-ci-value {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #004d80;
+    margin-bottom: 4px;
+}
+.c17-cond-item.highlight .c17-ci-value {
+    font-size: 1.6rem;
+}
+
+.c17-ci-sub {
+    font-size: 0.75rem;
+    color: #59636e;
+}
+.c17-ci-total {
+    font-weight: 700;
+    color: #3a4a5a;
+}
+
+/* Aviso Comum */
+.c17-conditions-note {
+    text-align: center;
+    font-size: 0.75rem;
+    color: #7a8694;
+    font-style: italic;
+    margin-top: 30px;
+    margin-bottom: 60px;
+}
+
+/* ─── Nota Societária Compacta ──────────────────────────────── */
+.c17-society-note {
+    border-top: 1px solid rgba(0,0,0,0.05);
+    padding-top: 30px;
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+    opacity: 0;
+    transition: opacity 0.5s ease 0.4s;
+}
+.c17-section.is-visible .c17-society-note { opacity: 1; }
+
+.c17-sn-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #1a2634;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+.c17-sn-text {
+    font-size: 0.75rem;
+    color: #59636e;
+    line-height: 1.5;
+}
+
+/* ─── Responsividade ────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .c17-conditions-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    .c17-cond-item {
+        padding: 16px;
+        border-left: none;
+        border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    .c17-cond-item.highlight {
+        border-left: 2px solid #004d80;
+        border-bottom: none;
+        border-radius: 4px;
+    }
+}

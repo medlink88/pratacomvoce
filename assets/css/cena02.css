@@ -1,0 +1,148 @@
+/* ============================================================
+   CENA 02 — O DESAFIO (SIMPLIFICADA)
+   ============================================================ */
+
+.c02-section {
+    position: relative;
+    overflow: hidden;
+    border-radius: 40px;
+    margin: var(--space-xl) var(--space-md);
+    padding: 80px 0;
+}
+
+.c02-container {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.c02-subtitle {
+    margin: var(--space-xl) auto 0;
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+    color: rgba(255,255,255,0.7);
+    max-width: 700px;
+}
+
+/* ─── Timeline ──────────────────────────────────────────────── */
+.c02-timeline-area {
+    position: relative;
+    margin-top: 80px;
+    margin-bottom: 80px;
+    height: 180px;
+    width: 100%;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.c02-line {
+    position: absolute;
+    top: 50%;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: rgba(255,255,255,0.15);
+    transform: translateY(-50%);
+}
+
+.c02-point {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.c02-point-start { left: 0; text-align: left; }
+.c02-point-end { right: 0; text-align: right; }
+
+.c02-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: white;
+    margin-bottom: 12px;
+    box-shadow: 0 0 10px rgba(255,255,255,0.3);
+}
+.c02-point-end .c02-dot { margin-left: auto; }
+
+.c02-point-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 4px;
+}
+
+.c02-point-desc {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: white;
+}
+
+/* ─── Os 3 Elementos ────────────────────────────────────────── */
+.c02-chips {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+}
+
+.c02-chip {
+    position: absolute;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.85);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transform: translate(-50%, -50%);
+}
+
+.c02-chip i {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.9rem;
+}
+
+/* Posicionamento - offset vertical leve */
+.c02-chip-1 {
+    left: 28%;
+    top: 25%;
+}
+
+.c02-chip-main {
+    left: 50%;
+    top: 75%;
+    background: rgba(255,255,255,0.06);
+    border-color: rgba(255,255,255,0.2);
+    color: white;
+    font-weight: 500;
+}
+.c02-chip-main i { color: #b6aa59; }
+
+.c02-chip-3 {
+    left: 72%;
+    top: 30%;
+}
+
+/* ─── Fechamento ────────────────────────────────────────────── */
+.c02-footer-note {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.6);
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+}
+
+/* ─── Responsividade ────────────────────────────────────────── */
+@media (max-width: 600px) {
+    .c02-line { left: 5%; right: 5%; }
+    .c02-chip { padding: 8px 12px; font-size: 0.75rem; }
+    .c02-chip-1 { left: 30%; top: 15%; }
+    .c02-chip-3 { left: 70%; top: 85%; }
+    .c02-chip-main { top: 50%; }
+}

@@ -1,0 +1,114 @@
+/* Ajustes responsivos */
+
+@media (max-width: 768px) {
+    /* Cena 02 - A Lacuna */
+    #cena-02 {
+        border-radius: 20px !important;
+        margin: var(--space-md) var(--space-sm) !important;
+    }
+
+    .challenge-box {
+        padding: var(--space-xl) var(--space-md) !important;
+    }
+
+    .journey-gap {
+        height: 750px !important;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: var(--space-xl) !important;
+    }
+
+    .journey-start, .journey-end {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        transform: none !important;
+        text-align: center !important;
+        width: 100%;
+        z-index: 5 !important;
+    }
+
+    .journey-start div, .journey-end div {
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    .journey-line {
+        position: absolute !important;
+        top: 50px !important;
+        bottom: 50px !important;
+        left: 50% !important;
+        width: 1px !important;
+        height: auto !important;
+        background: repeating-linear-gradient(180deg, rgba(255,255,255,0.15) 0, rgba(255,255,255,0.15) 8px, transparent 8px, transparent 16px) !important;
+        transform: translateX(-50%) !important;
+    }
+
+    /* Ajustar o posicionamento X (left) dos chips no mobile para evitar overflow */
+    .chip-glass {
+        padding: 10px 16px !important;
+        font-size: 0.85rem !important;
+        transform: translateX(-50%) !important;
+        left: 50% !important;
+    }
+
+    /* Redistribuição vertical com mais respiro (distribuídos em 750px) */
+    .chip-glass:nth-of-type(1) { top: 10% !important; left: 35% !important; }
+    .chip-glass:nth-of-type(2) { top: 22% !important; left: 65% !important; }
+    .chip-glass:nth-of-type(3) { top: 34% !important; left: 30% !important; }
+    .chip-glass:nth-of-type(4) { top: 46% !important; left: 70% !important; }
+    .chip-glass:nth-of-type(5) { top: 58% !important; left: 35% !important; }
+    .chip-glass:nth-of-type(6) { top: 70% !important; left: 65% !important; }
+    .chip-glass:nth-of-type(7) { top: 82% !important; left: 30% !important; }
+    .chip-glass:nth-of-type(8) { top: 92% !important; left: 70% !important; }
+
+    /* Cena 04 - Como Funciona (Mobile) */
+    .journey-flow-steps {
+        grid-template-columns: 1fr !important;
+        gap: var(--space-lg) !important;
+        padding-left: 40px; /* Espaço para a linha vertical */
+    }
+
+    .journey-flow-line-bg {
+        top: 0 !important;
+        bottom: 0 !important;
+        left: 20px !important;
+        width: 1px !important;
+        height: 100% !important;
+        transform: none !important;
+    }
+
+    .journey-flow-line-progress {
+        top: 0 !important;
+        left: 20px !important;
+        width: 2px !important;
+        height: 0 !important; /* Animado via parent */
+        transform: none !important;
+        transition: height 2s cubic-bezier(0.25, 1, 0.5, 1) !important;
+    }
+
+    .journey-flow-container.is-visible .journey-flow-line-progress {
+        width: 2px !important;
+        height: 100% !important;
+    }
+
+    .journey-step {
+        flex-direction: row !important;
+        align-items: flex-start !important;
+        text-align: left !important;
+        padding: var(--space-md) !important;
+    }
+
+    .step-icon {
+        min-width: 48px !important;
+        width: 48px !important;
+        height: 48px !important;
+        margin-bottom: 0 !important;
+        margin-right: var(--space-md) !important;
+        font-size: 1rem !important;
+    }
+}
