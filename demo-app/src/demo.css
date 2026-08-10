@@ -326,3 +326,135 @@
   .d-dash-pcard.active { border-bottom: 3px solid #004d80; }
   .d-dash-grid { grid-template-columns: 1fr; }
 }
+
+/* ==============================================================
+   NOVOS ESTILOS — Evolução da Demo (v4)
+   ============================================================== */
+
+/* ─── Régua de Medicações (Home Paciente) ─────────────────────── */
+.app-day-track { padding: 8px 12px 0; }
+.app-day-track-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.app-day-track-label { font-size: 0.55rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #7a8694; }
+.app-day-track-count { font-size: 0.6rem; font-weight: 600; color: #004d80; }
+.app-med-ruler { display: flex; gap: 4px; align-items: center; }
+.app-ruler-dot {
+  flex: 1; height: 20px; border-radius: 4px; display: flex; align-items: center; justify-content: center;
+  transition: background 0.4s ease; color: white;
+}
+.ruler-done     { background: #004d80; }
+.ruler-next     { background: #0099cc; box-shadow: 0 0 6px rgba(0,153,204,0.4); }
+.ruler-scheduled { background: rgba(0,77,128,0.1); }
+
+/* ─── Card Medicação (app-care-done-card) ─────────────────────── */
+.app-care-done-card {
+  display: flex; align-items: center; gap: 10px; background: rgba(0,160,100,0.07);
+  border: 1px solid rgba(0,160,100,0.2); padding: 14px; border-radius: 16px;
+  margin: 10px 12px 0; color: #007a57;
+}
+
+/* ─── Seletor de dia (movido para .d-left) ────────────────────── */
+.d-left .d-day-selector { width: 100%; margin-top: 8px; }
+.d-left .d-day-btn { font-size: 0.65rem; }
+
+/* ─── Timeline de Jornada (Paciente → Perfil / Retorno) ──────── */
+.app-journey-tl { display: flex; flex-direction: column; gap: 0; padding-left: 4px; }
+.app-jmile { display: grid; grid-template-columns: 8px 12px 1fr; grid-template-rows: auto auto; gap: 0 8px; padding-bottom: 16px; position: relative; align-items: start; }
+.app-jmile-dot { grid-column: 2; grid-row: 1; width: 10px; height: 10px; border-radius: 50%; margin-top: 3px; background: #d0d5db; }
+.app-jmile.done .app-jmile-dot { background: #007a57; }
+.app-jmile.active .app-jmile-dot { background: #004d80; box-shadow: 0 0 0 3px rgba(0,77,128,0.15); }
+.app-jmile.next .app-jmile-dot { background: #b0b8c2; border: 2px solid #b0b8c2; }
+.app-jmile-line { grid-column: 2; grid-row: 2; width: 1px; background: rgba(0,0,0,0.1); height: 100%; justify-self: center; min-height: 12px; }
+.app-jmile.done .app-jmile-line { background: rgba(0,122,87,0.2); }
+.app-jmile-label { grid-column: 3; grid-row: 1; font-size: 0.65rem; font-weight: 700; color: #1a2634; }
+.app-jmile.next .app-jmile-label { color: #7a8694; }
+.app-jmile-note { grid-column: 3; grid-row: 2; font-size: 0.6rem; color: #7a8694; padding-top: 2px; }
+.app-jmile.active .app-jmile-note { color: #004d80; font-weight: 600; }
+
+/* ─── Perfil: 4 stats ────────────────────────────────────────── */
+.app-profile-stat { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.app-pstat-lbl { font-size: 0.55rem; color: #7a8694; text-align: center; }
+
+/* ─── Perfil: appointment card ───────────────────────────────── */
+.app-profile-appt { display: flex; align-items: center; gap: 10px; background: rgba(0,77,128,0.05); border: 1px solid rgba(0,77,128,0.1); border-radius: 12px; padding: 12px; }
+
+/* ─── App profile day badge ──────────────────────────────────── */
+.app-profile-day-badge { font-size: 0.58rem; font-weight: 700; color: #7a8694; background: rgba(0,0,0,0.04); padding: 3px 10px; border-radius: 999px; margin-top: 2px; }
+
+/* ─── Tela de Mensagem Paciente ──────────────────────────────── */
+.app-msg-topics { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.app-msg-topic-btn { padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(0,77,128,0.15); background: white; font-size: 0.62rem; font-weight: 600; color: #59636e; cursor: pointer; font-family: inherit; transition: all 0.2s; }
+.app-msg-topic-btn.active { background: #004d80; color: white; border-color: #004d80; }
+.app-msg-textarea { width: 100%; border: 1px solid rgba(0,0,0,0.1); border-radius: 10px; padding: 10px; font-size: 0.65rem; font-family: inherit; color: #1a2634; outline: none; resize: none; background: white; }
+.app-msg-textarea:focus { border-color: rgba(0,77,128,0.3); }
+.app-sent-msg { background: white; border: 1px solid rgba(0,0,0,0.06); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
+.app-sent-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+
+/* ─── Conteúdo com badge de dia ──────────────────────────────── */
+.app-content-day-badge { font-size: 0.52rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #7a8694; padding: 2px 0; }
+.app-content-row { display: flex; align-items: center; gap: 10px; width: 100%; }
+.cw-visualizado { background: rgba(0,140,160,0.1); color: #007a8c; }
+.cw-recomendado { background: rgba(0,77,128,0.1); color: #004d80; }
+.cw-novo { background: rgba(0,119,168,0.1); color: #0077a8; }
+.cw-programado { background: rgba(0,0,0,0.05); color: #b0b8c2; }
+.app-content-status-badge { font-size: 0.58rem; font-weight: 600; white-space: nowrap; }
+.app-content-card { flex-direction: column; align-items: flex-start; }
+.app-content-card.disabled { opacity: 0.5; cursor: default; }
+
+/* ─── Medicação: nome e confirmação inline ───────────────────── */
+.app-med-name { font-size: 0.65rem; color: #59636e; display: block; margin-top: 2px; }
+.app-med-applied { font-size: 0.58rem; color: #007a57; font-weight: 600; display: block; margin-top: 2px; }
+.app-med-divider { width: 1px; background: rgba(0,0,0,0.08); margin: 0 12px; }
+.badge-scheduled { background: rgba(0,0,0,0.05); color: #b0b8c2; }
+
+/* ─── Clínica: Indicadores gerais (Overview) ─────────────────── */
+.d-dash-overview { display: flex; gap: 0; padding: 0 32px; border-bottom: 1px solid rgba(0,0,0,0.05); }
+.d-dash-ov-item { display: flex; flex-direction: column; align-items: flex-start; padding: 16px 28px 16px 0; margin-right: 28px; border-right: 1px solid rgba(0,0,0,0.05); }
+.d-dash-ov-item:last-child { border-right: none; }
+.ov-val { font-size: 1.6rem; font-weight: 700; line-height: 1; }
+.ov-lbl { font-size: 0.7rem; color: #7a8694; margin-top: 4px; }
+.ov-ok .ov-val { color: #007a57; }
+.ov-warn .ov-val { color: #e07b00; }
+.ov-msg .ov-val { color: #0077a8; }
+
+/* ─── Clínica: Filtros ───────────────────────────────────────── */
+.d-dash-filters { display: flex; gap: 6px; padding: 12px 32px; border-bottom: 1px solid rgba(0,0,0,0.04); }
+.d-dash-filter-btn { padding: 6px 14px; border: 1px solid rgba(0,0,0,0.08); background: white; border-radius: 999px; font-size: 0.72rem; font-weight: 500; color: #59636e; cursor: pointer; font-family: inherit; transition: all 0.2s; }
+.d-dash-filter-btn.active { background: #004d80; color: white; border-color: #004d80; }
+.d-dash-filter-btn:not(.active):hover { background: #f5f8fb; }
+
+/* ─── Clínica: Lista de mensagens ────────────────────────────── */
+.c-msg-list { display: flex; flex-direction: column; gap: 12px; }
+.c-msg-item { background: #f8fafc; border-radius: 12px; padding: 14px; border: 1px solid rgba(0,0,0,0.05); }
+.c-msg-header { display: flex; justify-content: space-between; margin-bottom: 6px; }
+.c-msg-who { font-size: 0.72rem; font-weight: 700; color: #1a2634; }
+.c-msg-time { font-size: 0.65rem; color: #7a8694; }
+.c-msg-topic-badge { display: inline-block; font-size: 0.58rem; font-weight: 700; padding: 2px 8px; background: rgba(0,77,128,0.08); color: #004d80; border-radius: 999px; margin-bottom: 6px; }
+.c-msg-text { font-size: 0.72rem; color: #3a4a5a; font-style: italic; margin-bottom: 10px; }
+.c-msg-reply { font-size: 0.65rem; font-weight: 700; color: #004d80; background: rgba(0,77,128,0.08); border: none; border-radius: 6px; padding: 5px 12px; cursor: pointer; font-family: inherit; }
+
+/* ─── Alerta: variante warn e msg ────────────────────────────── */
+.c-alert-box.warn { background: rgba(224,123,0,0.06); border: 1px solid rgba(224,123,0,0.2); }
+.c-alert-box.warn .c-alert-title { color: #e07b00; }
+.c-alert-box.msg { background: rgba(0,119,168,0.06); border: 1px solid rgba(0,119,168,0.15); }
+.c-alert-box.msg .c-alert-title { color: #0077a8; }
+
+/* ─── Gráfico de barras com altura variável ──────────────────── */
+.c-evo-bar { height: var(--bar-h, 20%); align-self: flex-end; width: 12%; background: #f0f4f8; border-radius: 4px 4px 0 0; position: relative; transition: all 0.5s; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; }
+.c-evo-bar.filled { background: linear-gradient(0deg, #004d80 0%, #0099cc 100%); }
+.c-evo-bar.active-day { background: linear-gradient(0deg, #004d80 0%, #00c6ff 100%); box-shadow: 0 2px 10px rgba(0,77,128,0.3); }
+.c-evo-pct { font-size: 0.52rem; font-weight: 700; color: white; margin-top: 3px; display: block; }
+.c-evo-bar.empty .c-evo-pct { color: #b0b8c2; }
+
+/* ─── Atividade recente: variantes de tipo ───────────────────── */
+.c-recent-label.med { color: #007a57; }
+.c-recent-label.msg { color: #0077a8; }
+
+/* ─── Wrapper do gráfico (ajuste de altura) ──────────────────── */
+.c-evo-chart { display: flex; align-items: flex-end; justify-content: space-between; height: 90px; margin-bottom: 16px; padding: 0 4px; gap: 4px; }
+
+/* ─── Dashboard Grid: 2 colunas ──────────────────────────────── */
+.d-dash-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 20px; align-items: start; }
+
+/* ─── Ajuste sidebar com botão (como button para acessibilidade) */
+.d-dash-pcard { width: 100%; text-align: left; font-family: inherit; background: transparent; border: none; }
+

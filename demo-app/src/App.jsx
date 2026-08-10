@@ -1,90 +1,43 @@
 import { useState } from 'react'
 
-// ─── Dados por dia ─────────────────────────────────────────────────────────────
+// ─── ESTADO INICIAL DA JORNADA ─────────────────────────────────────────────────
+// Todos os dados são fictícios e demonstrativos.
 
-const DAYS = [
-  { id: 'day1', label: 'Dia 1' },
-  { id: 'day3', label: 'Dia 3' },
-  { id: 'day7', label: 'Dia 7' },
-  { id: 'return', label: 'Retorno' },
+const JOURNEY = {
+  patientName: 'Maria Helena',
+  patientInitials: 'MH',
+  condition: 'Pós-operatório oftalmológico',
+  currentDay: 3,
+  totalDays: 7,
+  nextReturn: { date: '20 mai', time: '10:30' },
+}
+
+// Medicações do Dia 3 (8 aplicações demonstrativas)
+const MEDICATIONS_DAY3 = [
+  { id: 'm1', time: '08:00', name: 'Colírio anti-inflamatório', status: 'done', completedAt: '08:02' },
+  { id: 'm2', time: '10:00', name: 'Colírio anti-inflamatório', status: 'done', completedAt: '10:04' },
+  { id: 'm3', time: '12:00', name: 'Colírio antibiótico',       status: 'next', completedAt: null },
+  { id: 'm4', time: '14:00', name: 'Colírio anti-inflamatório', status: 'scheduled', completedAt: null },
+  { id: 'm5', time: '16:00', name: 'Colírio anti-inflamatório', status: 'scheduled', completedAt: null },
+  { id: 'm6', time: '18:00', name: 'Colírio antibiótico',       status: 'scheduled', completedAt: null },
+  { id: 'm7', time: '20:00', name: 'Colírio anti-inflamatório', status: 'scheduled', completedAt: null },
+  { id: 'm8', time: '22:00', name: 'Colírio anti-inflamatório', status: 'scheduled', completedAt: null },
 ]
 
-const DAY_DATA = {
-  day1: {
-    status: 'Pós-operatório — Dia 1', dayLabel: 'Dia 1 de 7', dayNumber: 1,
-    nextCare: 'Colírio às 08:00', appliedTime: '08:03',
-    completedBase: 2, totalTasks: 5,
-    adherence: 98, messages: 2,
-    clinicStatus: 'Evolução positiva',
-    nextAppointment: 'Em 15 dias', nextAppointmentDate: '20 de maio · 10:30',
-    contentSeenBase: 1, totalContent: 4, isReturn: false,
-  },
-  day3: {
-    status: 'Pós-operatório — Dia 3', dayLabel: 'Dia 3 de 7', dayNumber: 3,
-    nextCare: 'Colírio às 12:00', appliedTime: '12:04',
-    completedBase: 3, totalTasks: 5,
-    adherence: 95, messages: 1,
-    clinicStatus: 'Evolução positiva',
-    nextAppointment: 'Em 12 dias', nextAppointmentDate: '20 de maio · 10:30',
-    contentSeenBase: 2, totalContent: 4, isReturn: false,
-  },
-  day7: {
-    status: 'Pós-operatório — Dia 7', dayLabel: 'Dia 7 de 7', dayNumber: 7,
-    nextCare: 'Colírio às 08:00', appliedTime: '08:01',
-    completedBase: 4, totalTasks: 5,
-    adherence: 92, messages: 0,
-    clinicStatus: 'Boa adesão',
-    nextAppointment: 'Em 8 dias', nextAppointmentDate: '20 de maio · 10:30',
-    contentSeenBase: 3, totalContent: 4, isReturn: false,
-  },
-  return: {
-    status: 'Resumo da jornada', dayLabel: 'Jornada concluída', dayNumber: 7,
-    nextCare: null, appliedTime: null,
-    completedBase: 6, totalTasks: 7,
-    adherence: 92, messages: 0,
-    clinicStatus: 'Pronto para retorno',
-    nextAppointment: 'Hoje às 10:30', nextAppointmentDate: 'Hoje · 10:30',
-    contentSeenBase: 3, totalContent: 4, isReturn: true,
-  },
-}
+// Cuidados gerais do Dia 3
+const CARE_TASKS_DAY3 = [
+  { id: 'c1', label: 'Compressa conforme orientação', done: true },
+  { id: 'c2', label: 'Proteção ao sair de casa', done: true },
+  { id: 'c3', label: 'Evitar coçar os olhos', done: false },
+  { id: 'c4', label: 'Seguir cuidados orientados pela equipe', done: false },
+]
 
-const TASKS_BY_DAY = {
-  day1: [
-    { id: 1, time: '08:00', label: 'Colírio', type: 'med', done: false, isMedToggle: true },
-    { id: 2, time: null,    label: 'Compressa fria', type: 'care', done: true },
-    { id: 3, time: '12:00', label: 'Colírio', type: 'med', done: false, isUpcoming: true },
-    { id: 4, time: null,    label: 'Evitar coçar os olhos', type: 'care', done: false },
-    { id: 5, time: null,    label: 'Usar proteção ao sair', type: 'care', done: false },
-  ],
-  day3: [
-    { id: 1, time: '08:00', label: 'Colírio', type: 'med', done: true },
-    { id: 2, time: null,    label: 'Compressa fria', type: 'care', done: true },
-    { id: 3, time: '12:00', label: 'Colírio', type: 'med', done: false, isMedToggle: true },
-    { id: 4, time: null,    label: 'Evitar coçar os olhos', type: 'care', done: true },
-    { id: 5, time: null,    label: 'Usar proteção ao sair', type: 'care', done: false },
-  ],
-  day7: [
-    { id: 1, time: '08:00', label: 'Colírio', type: 'med', done: false, isMedToggle: true },
-    { id: 2, time: null,    label: 'Compressa fria', type: 'care', done: true },
-    { id: 3, time: null,    label: 'Evitar esforço físico', type: 'care', done: true },
-    { id: 4, time: null,    label: 'Usar proteção ao sair', type: 'care', done: true },
-    { id: 5, time: '20:00', label: 'Colírio noturno', type: 'med', done: false, isUpcoming: true },
-  ],
-  return: [],
-}
-
-const MEDS_BY_DAY = {
-  day1:   [{ time: '08:00', isMedToggle: true }, { time: '14:00', status: 'next' }, { time: '20:00', status: 'scheduled' }],
-  day3:   [{ time: '08:00', status: 'done_fixed' }, { time: '12:00', isMedToggle: true }, { time: '20:00', status: 'next' }],
-  day7:   [{ time: '08:00', isMedToggle: true }, { time: '20:00', status: 'next' }],
-  return: [],
-}
-
-const CONTENT_ITEMS = [
-  { id: 1, title: 'Aplicação do colírio',       sub: '1 min · Vídeo',          status: 'visto',      isVideo: true  },
-  { id: 2, title: 'Cuidados nas primeiras 24h', sub: '2 min · Leitura',         status: 'recomendado', isVideo: false },
-  { id: 3, title: 'O que evitar na recuperação',sub: '1 min · Vídeo',           status: 'novo',        isVideo: true  },
-  { id: 4, title: 'Preparação para o retorno',  sub: 'Disponível em breve',     status: 'proximo',     isVideo: false },
+// Conteúdo da jornada (distribuído por dias)
+const INITIAL_CONTENT = [
+  { id: 'ct1', day: 'DIA 1', title: 'Como aplicar o colírio corretamente', type: 'Vídeo · 1 min', status: 'visualizado', isVideo: true, completedAt: '08:30' },
+  { id: 'ct2', day: 'DIA 2', title: 'Cuidados nas primeiras 48h', type: 'Leitura · 2 min', status: 'visualizado', isVideo: false, completedAt: '14:20' },
+  { id: 'ct3', day: 'DIA 3', title: 'O que observar durante a recuperação', type: 'Vídeo · 1 min', status: 'recomendado', isVideo: true, completedAt: null },
+  { id: 'ct4', day: 'ANTES DO RETORNO', title: 'Como se preparar para a próxima consulta', type: 'Leitura · 3 min', status: 'programado', isVideo: false, completedAt: null },
 ]
 
 const FAQ_ITEMS = [
@@ -94,77 +47,156 @@ const FAQ_ITEMS = [
   { id: 4, q: 'Quando devo falar com a clínica?',      a: 'Em caso de dor intensa, perda de visão, vermelhidão excessiva ou qualquer sintoma inesperado, entre em contato imediatamente.' },
 ]
 
-const ORIENTACOES = [
-  { period: 'Hoje',          accent: '#004d80', items: ['Pingar o colírio nos horários indicados', 'Evitar tocar ou coçar os olhos'] },
-  { period: 'Amanhã',        accent: '#0077a8', items: ['Manter os mesmos cuidados', 'Observar qualquer desconforto incomum'] },
-  { period: 'Próximos dias', accent: '#7a8694', items: ['Seguir o plano de medicação', 'Assistir às orientações recomendadas', 'Preparar-se para o retorno'] },
+// Adesão registrada por dia (fictícia)
+const ADHERENCE_BY_DAY = [
+  { d: 'D1', pct: 100 },
+  { d: 'D2', pct: 88 },
+  { d: 'D3', pct: null }, // será computada ao vivo
+  { d: 'D4', pct: null },
+  { d: 'D5', pct: null },
+  { d: 'D6', pct: null },
+  { d: 'D7', pct: null },
 ]
 
-function navActive(screen) {
-  if (screen === 'cuidados') return 'cuidados'
-  if (screen === 'conteudo' || screen === 'video') return 'conteudo'
-  if (screen === 'perfil') return 'perfil'
-  return 'home'
-}
+// Pacientes fictícios da clínica (além de Maria Helena)
+const OTHER_CLINIC_PATIENTS = [
+  { id: 'p2', initials: 'JF', name: 'João Ferreira',   condition: 'Pós-operatório · Dia 3', statusKey: 'warn',  statusLabel: '2 aplicações sem confirmação' },
+  { id: 'p3', initials: 'AP', name: 'Ana Paula',        condition: 'Tratamento · Dia 7',    statusKey: 'msg',   statusLabel: 'Mensagem aguardando resposta' },
+  { id: 'p4', initials: 'CA', name: 'Carlos Alberto',   condition: 'Pós-operatório · Dia 2', statusKey: 'info',  statusLabel: 'Orientação ainda não visualizada' },
+]
 
-// ─── App ──────────────────────────────────────────────────────────────────────
+const DAYS_SELECTOR = [
+  { id: 'day1', label: 'Dia 1' },
+  { id: 'day3', label: 'Dia 3' },
+  { id: 'day7', label: 'Dia 7' },
+  { id: 'return', label: 'Retorno' },
+]
+
+// ─── App Principal ─────────────────────────────────────────────────────────────
 
 export default function App() {
-  const [appMode,       setAppMode]       = useState('paciente') // 'paciente' | 'clinica'
-  const [selectedDay,   setSelectedDay]   = useState('day1')
-  
-  // Estado de navegação do Paciente
-  const [screen,        setScreen]        = useState('home')
-  const [cuidadosTab,   setCuidadosTab]   = useState('hoje')
-  const [conteudoTab,   setConteudoTab]   = useState('videos')
-  const [faqOpen,       setFaqOpen]       = useState(null)
+  const [appMode,      setAppMode]      = useState('paciente')
+  const [selectedDay,  setSelectedDay]  = useState('day3')
+  const [screen,       setScreen]       = useState('home')
+  const [cuidadosTab,  setCuidadosTab]  = useState('medicacoes')
+  const [conteudoTab,  setConteudoTab]  = useState('jornada')
+  const [faqOpen,      setFaqOpen]      = useState(null)
+  const [clinicFilter, setClinicFilter] = useState('todos')
 
-  // Estado de ações (compartilhado)
-  const [medDone,       setMedDone]       = useState(false)
-  const [videoWatched,  setVideoWatched]  = useState(false)
-
-  const day    = DAY_DATA[selectedDay]
-  const tasks  = TASKS_BY_DAY[selectedDay] || []
-  const meds   = MEDS_BY_DAY[selectedDay]  || []
+  // Estado compartilhado de ações
+  const [medications,  setMedications]  = useState(MEDICATIONS_DAY3)
+  const [careTasks,    setCareTasks]    = useState(CARE_TASKS_DAY3)
+  const [contentItems, setContentItems] = useState(INITIAL_CONTENT)
+  const [messages,     setMessages]     = useState([])
+  const [msgTopic,     setMsgTopic]     = useState('Medicação')
+  const [msgText,      setMsgText]      = useState('')
+  const [msgSent,      setMsgSent]      = useState(false)
+  const [showMsgScreen, setShowMsgScreen] = useState(false)
 
   // Computed
-  const completedCount  = tasks.filter(t => t.isMedToggle ? (t.done || medDone) : t.done).length
-  const pendingCount    = tasks.length - completedCount
-  const contentSeen     = day.contentSeenBase + (videoWatched ? 1 : 0)
-  const completedClinic = day.completedBase + (medDone ? 1 : 0)
+  const completedMeds   = medications.filter(m => m.status === 'done').length
+  const totalMeds       = medications.length
+  const nextMed         = medications.find(m => m.status === 'next')
+  const medPct          = Math.round((completedMeds / totalMeds) * 100)
+  const completedCare   = careTasks.filter(t => t.done).length
+  const visualizedContent = contentItems.filter(c => c.status === 'visualizado').length
+  const totalContent    = contentItems.length
+  const pendingMessages = messages.filter(m => !m.answered).length
 
-  // Ações recentes
-  const recentActivity = [
-    medDone    && { time: day.appliedTime || 'Agora', label: 'Colírio confirmado' },
-    videoWatched && { time: '10:40', label: 'Vídeo concluído' },
-    { time: '08:12', label: 'Orientação visualizada' },
-    { time: '08:00', label: 'App aberto' },
-  ].filter(Boolean)
+  // Marcar medicação como concluída
+  function confirmMed(id) {
+    const now = new Date()
+    const timeStr = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`
+    setMedications(prev => {
+      const idx = prev.findIndex(m => m.id === id)
+      const next = [...prev]
+      next[idx] = { ...next[idx], status: 'done', completedAt: timeStr }
+      // avança o próximo para 'next'
+      const nextPending = next.find((m, i) => i > idx && m.status === 'scheduled')
+      if (nextPending) {
+        const ni = next.findIndex(m => m.id === nextPending.id)
+        next[ni] = { ...next[ni], status: 'next' }
+      }
+      return next
+    })
+  }
 
-  function go(s, opts = {}) {
+  // Marcar conteúdo como visualizado (vídeo do Dia 3)
+  function markContentDone(id) {
+    const now = new Date()
+    const timeStr = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`
+    setContentItems(prev => prev.map(c => c.id === id ? { ...c, status: 'visualizado', completedAt: timeStr } : c))
+  }
+
+  // Enviar mensagem
+  function sendMessage() {
+    if (!msgText.trim()) return
+    const now = new Date()
+    const timeStr = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`
+    setMessages(prev => [...prev, { id: Date.now(), topic: msgTopic, text: msgText, time: timeStr, answered: false }])
+    setMsgText('')
+    setMsgSent(true)
+    setTimeout(() => setMsgSent(false), 3000)
+  }
+
+  // Trocar dia (reseta para day3 como base, mas ajusta dados)
+  function changeDay(id) {
+    setSelectedDay(id)
+    setScreen('home')
+    setFaqOpen(null)
+    setShowMsgScreen(false)
+    if (id !== 'day3') {
+      // Outros dias: resetar ações do dia corrente mas preservar estado geral
+      if (id === 'day1') {
+        setMedications(MEDICATIONS_DAY3.map((m,i) => i < 2 ? {...m, status:'done'} : i === 2 ? {...m, status:'next'} : {...m, status:'scheduled'}))
+      } else if (id === 'day7') {
+        setMedications(MEDICATIONS_DAY3.map((m,i) => i < 6 ? {...m, status:'done'} : {...m, status:'scheduled'}))
+      }
+    } else {
+      setMedications(MEDICATIONS_DAY3)
+    }
+  }
+
+  function go(s, opts={}) {
     setScreen(s)
     if (opts.cuidadosTab) setCuidadosTab(opts.cuidadosTab)
     if (opts.conteudoTab) setConteudoTab(opts.conteudoTab)
   }
-  function goBack() { setScreen('home') }
 
-  function changeDay(id) {
-    setSelectedDay(id); setMedDone(false); setVideoWatched(false)
-    setScreen('home'); setFaqOpen(null)
+  const isReturn = selectedDay === 'return'
+  const dayLabel = selectedDay === 'day1' ? 'Pós-operatório — Dia 1' : selectedDay === 'day3' ? 'Pós-operatório — Dia 3' : selectedDay === 'day7' ? 'Pós-operatório — Dia 7' : 'Resumo da jornada'
+
+  // Feed de atividades (derivado do estado)
+  const recentActivities = [
+    ...messages.map(m => ({ time: m.time, label: `Mensagem enviada à equipe (${m.topic})`, type: 'msg' })),
+    ...contentItems.filter(c => c.status === 'visualizado' && c.completedAt && c.day !== 'DIA 1' && c.day !== 'DIA 2').map(c => ({ time: c.completedAt, label: `Visualizado: ${c.title}`, type: 'content' })),
+    ...medications.filter(m => m.status === 'done' && m.completedAt).map(m => ({ time: m.completedAt, label: `Aplicação confirmada — ${m.name}`, type: 'med' })),
+    { time: '08:00', label: 'Jornada iniciada no app', type: 'system' },
+  ].sort((a,b) => b.time.localeCompare(a.time)).slice(0,6)
+
+  const shared = {
+    dayLabel, selectedDay, isReturn, journey: JOURNEY,
+    medications, careTasks, contentItems, messages, recentActivities,
+    completedMeds, totalMeds, nextMed, medPct,
+    completedCare, visualizedContent, totalContent, pendingMessages,
+    confirmMed, markContentDone,
+    msgTopic, setMsgTopic, msgText, setMsgText, msgSent, sendMessage,
+    showMsgScreen, setShowMsgScreen,
+    screen, go, goBack: () => { setScreen('home'); setShowMsgScreen(false) },
+    cuidadosTab, setCuidadosTab, conteudoTab, setConteudoTab,
+    faqOpen, setFaqOpen,
   }
 
-  const p = { day, selectedDay, medDone, setMedDone, videoWatched, setVideoWatched, faqOpen, setFaqOpen, go, goBack, tasks, meds, completedCount, pendingCount, contentSeen, cuidadosTab, setCuidadosTab, conteudoTab, setConteudoTab, recentActivity, completedClinic }
-
-  function renderPhoneContent() {
-    if (day.isReturn) return <ReturnScreen day={day} completedCount={completedCount} contentSeen={contentSeen} />
+  function renderPhone() {
+    if (isReturn) return <ReturnScreen {...shared} />
+    if (showMsgScreen) return <MessageScreen {...shared} />
     switch (screen) {
-      case 'cuidados': return <CuidadosScreen {...p} />
-      case 'conteudo': return <ConteudoScreen {...p} />
-      case 'perfil':   return <PerfilScreen   {...p} />
-      case 'video':    return <VideoScreen    {...p} />
-      case 'consulta': return <ConsultaScreen {...p} />
-      case 'faq':      return <FAQScreen      {...p} />
-      default:         return <HomeScreen     {...p} />
+      case 'cuidados': return <CuidadosScreen {...shared} />
+      case 'conteudo': return <ConteudoScreen {...shared} />
+      case 'video':    return <VideoScreen {...shared} />
+      case 'perfil':   return <PerfilScreen {...shared} />
+      case 'faq':      return <FAQScreen {...shared} />
+      default:         return <HomeScreen {...shared} />
     }
   }
 
@@ -174,13 +206,13 @@ export default function App() {
       <div className="d-bg-blob d-bg-blob-2" />
       <div className="d-inner">
 
-        {/* ── Seletor de Modo ──────────────────────────── */}
+        {/* Seletor de Modo */}
         <div className="d-mode-selector-wrap">
           <div className="d-mode-selector">
-            <button className={`d-mode-btn ${appMode === 'paciente' ? 'active' : ''}`} onClick={() => setAppMode('paciente')}>
+            <button className={`d-mode-btn ${appMode==='paciente'?'active':''}`} onClick={() => setAppMode('paciente')}>
               <IcProfile size={15} /> Paciente
             </button>
-            <button className={`d-mode-btn ${appMode === 'clinica' ? 'active' : ''}`} onClick={() => setAppMode('clinica')}>
+            <button className={`d-mode-btn ${appMode==='clinica'?'active':''}`} onClick={() => setAppMode('clinica')}>
               <IcClinic size={15} /> Clínica
             </button>
           </div>
@@ -189,18 +221,17 @@ export default function App() {
         <div className="d-frame-outer">
           <div className={`d-frame-inner mode-${appMode}`}>
 
-            {/* ==============================================================
-                MODO PACIENTE 
-                ============================================================== */}
+            {/* ===== MODO PACIENTE ===== */}
             <div className="d-view-patient">
               <div className="d-frame">
-                {/* ── Esquerda: chips ──────────────────────────── */}
+
+                {/* Esquerda: chips contextuais */}
                 <aside className="d-left">
                   {[
-                    { id:'ori', Icon: IcDoc,      label:'Orientação',  sub:'No momento certo',      action:() => go('conteudo',{conteudoTab:'orientacoes'}) },
-                    { id:'med', Icon: IcDrop,     label:'Medicação',   sub:'Lembretes e registro',  action:() => go('cuidados',{cuidadosTab:'medicacao'}) },
-                    { id:'con', Icon: IcPlay,     label:'Conteúdo',    sub:'Vídeos e materiais',    action:() => go('conteudo',{conteudoTab:'videos'}) },
-                    { id:'ret', Icon: IcCalendar, label:'Retorno',     sub:'Acompanhamento contínuo', action:() => go('consulta') },
+                    { id:'home', Icon: IcHome,     label:'Início',       sub:'Próximo cuidado',      action:() => { go('home'); setShowMsgScreen(false) } },
+                    { id:'med',  Icon: IcDrop,     label:'Medicações',   sub:'Horários do dia',      action:() => go('cuidados',{cuidadosTab:'medicacoes'}) },
+                    { id:'vid',  Icon: IcPlay,     label:'Conteúdo',     sub:'Vídeos e materiais',   action:() => go('conteudo',{conteudoTab:'jornada'}) },
+                    { id:'msg',  Icon: IcMsg,      label:'Falar com a equipe', sub: pendingMessages > 0 ? `${pendingMessages} enviada` : 'Enviar dúvida', action:() => setShowMsgScreen(true) },
                   ].map(c => (
                     <button key={c.id} className="d-chip" onClick={c.action}>
                       <div className="d-chip-icon"><c.Icon color="#004d80" size={16} /></div>
@@ -211,40 +242,43 @@ export default function App() {
                       <span className="d-chip-arrow">···</span>
                     </button>
                   ))}
+
+                  {/* Seletor de dia */}
+                  <div className="d-day-selector" style={{marginTop: 16}}>
+                    {DAYS_SELECTOR.map(d => (
+                      <button key={d.id} className={`d-day-btn${selectedDay===d.id?' active':''}`} onClick={() => changeDay(d.id)}>
+                        {d.label}
+                      </button>
+                    ))}
+                  </div>
                 </aside>
 
-                {/* ── Centro: telefone ─────────────────────────── */}
+                {/* Centro: telefone */}
                 <main className="d-center">
                   <div className="d-phone">
                     <div className="d-phone-notch" />
                     <div className="d-phone-screen">
                       <div className="app-wrap">
-                        {renderPhoneContent()}
-                        {!day.isReturn && (
-                          <BottomNav active={navActive(screen)} onNav={s => go(s)} />
+                        {renderPhone()}
+                        {!isReturn && !showMsgScreen && (
+                          <BottomNav active={screen === 'video' ? 'conteudo' : screen} onNav={s => { go(s); setShowMsgScreen(false) }} />
                         )}
                       </div>
                     </div>
                   </div>
                 </main>
 
-                {/* ── Direita: painel ──────────────────────────── */}
+                {/* Direita: mini-painel clínica */}
                 <aside className="d-right">
-                  <div className="d-day-selector">
-                    {DAYS.map(d => (
-                      <button key={d.id} className={`d-day-btn${selectedDay===d.id?' active':''}`} onClick={() => changeDay(d.id)}>
-                        {d.label}
-                      </button>
-                    ))}
-                  </div>
-
-                  {!day.isReturn && (
+                  {!isReturn && (
                     <div className="d-indicators">
                       <div className="d-indicator d-indicator-tasks">
-                        <IcTasksList /><span>{pendingCount} {pendingCount===1?'tarefa pendente':'tarefas pendentes'}</span>
+                        <IcDrop size={12} color="#007a8c" />
+                        <span>{completedMeds}/{totalMeds} aplicações confirmadas</span>
                       </div>
                       <div className="d-indicator d-indicator-content">
-                        <IcPlay /><span>{contentSeen}/{day.totalContent} conteúdos vistos</span>
+                        <IcPlay size={12} color="#004d80" />
+                        <span>{visualizedContent}/{totalContent} conteúdos vistos</span>
                       </div>
                     </div>
                   )}
@@ -258,270 +292,48 @@ export default function App() {
                       <div className="d-avatar d-avatar-lg">MH</div>
                       <div>
                         <div className="d-clinic-name">Maria Helena S.</div>
-                        <div className="d-clinic-status">{day.status}</div>
-                        <div className="d-clinic-evo">↗ {day.clinicStatus}</div>
+                        <div className="d-clinic-status">{dayLabel}</div>
+                        <div className="d-clinic-evo">
+                          <span className="dot dot-ok" /> Em acompanhamento
+                        </div>
                       </div>
                     </div>
-                    {medDone && <div className="d-clinic-confirm">✓ Colírio confirmado agora</div>}
+
                     <div className="d-clinic-stats">
-                      <div className="d-clinic-stat"><span className="d-stat-val">{completedClinic}/{day.totalTasks}</span><span className="d-stat-label">Tarefas concluídas</span></div>
-                      <div className="d-clinic-stat"><span className="d-stat-val">{day.adherence}%</span><span className="d-stat-label">Adesão</span></div>
-                      <div className="d-clinic-stat"><span className="d-stat-val">{day.messages}</span><span className="d-stat-label">Mensagens</span></div>
+                      <div className="d-clinic-stat">
+                        <span className="d-stat-val">{completedMeds}/{totalMeds}</span>
+                        <span className="d-stat-label">Aplicações confirmadas</span>
+                      </div>
+                      <div className="d-clinic-stat">
+                        <span className="d-stat-val">{medPct}%</span>
+                        <span className="d-stat-label">Adesão registrada</span>
+                      </div>
+                      <div className="d-clinic-stat">
+                        <span className="d-stat-val">{pendingMessages}</span>
+                        <span className="d-stat-label">Mensagens</span>
+                      </div>
                     </div>
+
+                    {messages.length > 0 && (
+                      <div className="d-clinic-confirm" style={{background:'rgba(0,122,140,0.08)',color:'#007a8c'}}>
+                        💬 {messages.length} mensagem{messages.length > 1 ? 's' : ''} recebida{messages.length > 1 ? 's' : ''}
+                      </div>
+                    )}
+
                     <button className="d-clinic-link" onClick={() => setAppMode('clinica')}>Ver painel completo →</button>
                   </div>
                 </aside>
               </div>
             </div>
 
-            {/* ==============================================================
-                MODO CLÍNICA 
-                ============================================================== */}
+            {/* ===== MODO CLÍNICA ===== */}
             <div className="d-view-clinic">
-              <div className="d-dash">
-                
-                {/* Header Clínica */}
-                <header className="d-dash-header">
-                  <div className="d-dash-brand">
-                    <span className="d-dash-title">Painel de acompanhamento</span>
-                    <span className="d-dash-sub">Visão das jornadas em andamento</span>
-                  </div>
-                  <div className="d-dash-tools">
-                    <div className="d-dash-search">
-                      <IcSearch size={14} color="#7a8694" />
-                      <input type="text" placeholder="Buscar paciente" readOnly />
-                    </div>
-                    <button className="d-dash-filter">Todos ∨</button>
-                  </div>
-                </header>
-
-                <div className="d-dash-body">
-                  
-                  {/* Sidebar Pacientes */}
-                  <aside className="d-dash-sidebar">
-                    <div className="d-dash-sb-top">
-                      <span className="d-dash-sb-title">Pacientes em acompanhamento</span>
-                      <span className="d-dash-sb-badge">12</span>
-                    </div>
-
-                    <div className="d-dash-plist">
-                      <div className="d-dash-pcard active">
-                        <div className="d-avatar d-avatar-sm">MH</div>
-                        <div className="d-dash-pinfo">
-                          <div className="d-dash-pname">Maria Helena S.</div>
-                          <div className="d-dash-psub">{day.status}</div>
-                          <div className="d-dash-pstatus st-ok"><span className="dot dot-ok"/> Em dia</div>
-                        </div>
-                      </div>
-                      
-                      <div className="d-dash-pcard">
-                        <div className="d-avatar d-avatar-sm" style={{background:'#7a8694'}}>JF</div>
-                        <div className="d-dash-pinfo">
-                          <div className="d-dash-pname">João Ferreira</div>
-                          <div className="d-dash-psub">Pós-operatório • Dia 3</div>
-                          <div className="d-dash-pstatus st-warn"><span className="dot dot-warn"/> 1 cuidado pendente</div>
-                        </div>
-                      </div>
-
-                      <div className="d-dash-pcard">
-                        <div className="d-avatar d-avatar-sm" style={{background:'#7a8694'}}>AP</div>
-                        <div className="d-dash-pinfo">
-                          <div className="d-dash-pname">Ana Paula</div>
-                          <div className="d-dash-psub">Tratamento • Dia 7</div>
-                          <div className="d-dash-pstatus st-ok"><span className="dot dot-ok"/> Boa adesão</div>
-                        </div>
-                      </div>
-
-                      <div className="d-dash-pcard">
-                        <div className="d-avatar d-avatar-sm" style={{background:'#7a8694'}}>CA</div>
-                        <div className="d-dash-pinfo">
-                          <div className="d-dash-pname">Carlos Alberto</div>
-                          <div className="d-dash-psub">Pós-operatório • Dia 2</div>
-                          <div className="d-dash-pstatus st-info"><span className="dot dot-info"/> Conteúdo pendente</div>
-                        </div>
-                      </div>
-                    </div>
-                  </aside>
-
-                  {/* Painel Principal */}
-                  <main className="d-dash-main">
-                    
-                    {/* Hero Paciente */}
-                    <div className="d-dash-hero">
-                      <div className="d-dash-hero-info">
-                        <div className="d-avatar d-avatar-lg">MH</div>
-                        <div>
-                          <div className="d-dash-hero-name">Maria Helena S.</div>
-                          <div className="d-dash-hero-sub">{day.status}</div>
-                          <div className="d-dash-hero-meta">
-                            <span className="dot dot-ok"/> Em acompanhamento <span className="meta-sep">•</span> Última atividade há poucos minutos
-                          </div>
-                        </div>
-                      </div>
-                      <div className="d-dash-minis">
-                        <div className="d-dash-mini"><span className="m-val">{completedClinic}/{day.totalTasks}</span><span className="m-lbl">Cuidados</span></div>
-                        <div className="d-dash-mini"><span className="m-val">{day.adherence}%</span><span className="m-lbl">Adesão</span></div>
-                        <div className="d-dash-mini"><span className="m-val">{contentSeen}/{day.totalContent}</span><span className="m-lbl">Conteúdos</span></div>
-                        <div className="d-dash-mini"><span className="m-val">{day.messages}</span><span className="m-lbl">Mensagens</span></div>
-                      </div>
-                    </div>
-
-                    {/* Grid de Cards */}
-                    <div className="d-dash-grid">
-                      
-                      {/* Timeline Planejada (Jornada de Hoje) */}
-                      <div className="c-card c-span-row">
-                        <div className="c-card-header">Jornada de hoje</div>
-                        <div className="c-timeline">
-                          <div className={`c-tl-item ${medDone?'done':'pending'}`}>
-                            <div className="c-tl-dot">{medDone && <IcCheck size={10} />}</div>
-                            <div className="c-tl-content">
-                              <span className="c-tl-time">08:00</span>
-                              <span className="c-tl-title">Colírio aplicado</span>
-                              <span className="c-tl-desc">{medDone ? `Confirmado às ${day.appliedTime||'08:03'}` : 'Programado'}</span>
-                            </div>
-                          </div>
-                          <div className="c-tl-item done">
-                            <div className="c-tl-dot"><IcCheck size={10}/></div>
-                            <div className="c-tl-content">
-                              <span className="c-tl-time">08:12</span>
-                              <span className="c-tl-title">Orientação visualizada</span>
-                            </div>
-                          </div>
-                          <div className={`c-tl-item ${videoWatched?'done':'pending'}`}>
-                            <div className="c-tl-dot">{videoWatched && <IcCheck size={10} />}</div>
-                            <div className="c-tl-content">
-                              <span className="c-tl-time">10:40</span>
-                              <span className="c-tl-title">{videoWatched ? 'Vídeo assistido' : 'Vídeo recomendado'}</span>
-                              <span className="c-tl-desc">Como aplicar o colírio corretamente</span>
-                            </div>
-                          </div>
-                          <div className="c-tl-item upcoming">
-                            <div className="c-tl-dot" />
-                            <div className="c-tl-content">
-                              <span className="c-tl-time">14:00</span>
-                              <span className="c-tl-title">Próximo colírio</span>
-                              <span className="c-tl-desc">Programado</span>
-                            </div>
-                          </div>
-                          <div className="c-tl-item pending">
-                            <div className="c-tl-dot" />
-                            <div className="c-tl-content">
-                              <span className="c-tl-time">20:00</span>
-                              <span className="c-tl-title">Colírio</span>
-                              <span className="c-tl-desc">Programado</span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="c-card-col">
-                        
-                        {/* Atenção Necessária */}
-                        <div className="c-card">
-                          <div className="c-card-header">Atenção necessária</div>
-                          <div className="c-alert-box ok">
-                            <span className="dot dot-ok"/>
-                            <div>
-                              <div className="c-alert-title">Nenhuma pendência operacional</div>
-                              <div className="c-alert-desc">Adesão à jornada está dentro do esperado.</div>
-                            </div>
-                          </div>
-                        </div>
-
-                        {/* Atividades Recentes */}
-                        <div className="c-card">
-                          <div className="c-card-header">Atividades recentes</div>
-                          <div className="c-recent">
-                            {recentActivity.map((act, i) => (
-                              <div key={i} className="c-recent-item">
-                                <span className="c-recent-time">{act.time}</span>
-                                <span className="c-recent-label">✓ {act.label}</span>
-                              </div>
-                            ))}
-                            <div className="c-recent-item">
-                              <span className="c-recent-time">14:00</span>
-                              <span className="c-recent-label pend">○ Próximo cuidado programado</span>
-                            </div>
-                          </div>
-                        </div>
-
-                        {/* Evolução */}
-                        <div className="c-card">
-                          <div className="c-card-header">Evolução da jornada</div>
-                          <div className="c-evo-chart">
-                            <div className="c-evo-bar filled"><span className="c-evo-day">D1</span></div>
-                            <div className="c-evo-bar empty"><span className="c-evo-day">D2</span></div>
-                            <div className="c-evo-bar empty"><span className="c-evo-day">D3</span></div>
-                            <div className="c-evo-bar empty"><span className="c-evo-day">D4</span></div>
-                            <div className="c-evo-bar empty"><span className="c-evo-day">D5</span></div>
-                            <div className="c-evo-bar empty"><span className="c-evo-day">D6</span></div>
-                            <div className="c-evo-bar empty"><span className="c-evo-day">D7</span></div>
-                          </div>
-                          <div className="c-evo-stats">
-                            <div className="c-evo-stat"><span>Cuidados</span> {completedClinic}/{day.totalTasks}</div>
-                            <div className="c-evo-stat"><span>Conteúdo</span> {contentSeen}/{day.totalContent}</div>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="c-card-col">
-                        {/* Cuidados de Hoje */}
-                        <div className="c-card">
-                          <div className="c-card-header flex-header">
-                            Cuidados de hoje
-                            <span className="c-filter-sm">Todos ∨</span>
-                          </div>
-                          <div className="c-care-list">
-                            <div className="c-care-item done"><IcCheck size={12}/> Colírio — 08:00</div>
-                            <div className="c-care-item done"><IcCheck size={12}/> Compressa fria</div>
-                            <div className={`c-care-item ${medDone?'done':'next'}`}>{medDone?<IcCheck size={12}/>:'○'} Colírio — 12:00</div>
-                            <div className="c-care-item pend">○ Colírio — 14:00</div>
-                            <div className="c-care-item pend">○ Proteção ao sair</div>
-                          </div>
-                        </div>
-
-                        {/* Conteúdos Enviados */}
-                        <div className="c-card">
-                          <div className="c-card-header">Conteúdos enviados</div>
-                          <div className="c-content-list">
-                            <div className={`c-content-item ${videoWatched?'done':'pend'}`}>
-                              <div className="c-citem-icon">{videoWatched ? <IcCheck size={12}/> : '○'}</div>
-                              <div>
-                                <div className="c-citem-title">Como aplicar o colírio corretamente</div>
-                                <div className="c-citem-desc">{videoWatched ? 'Visualizado às 10:40' : 'Ainda não visualizado'}</div>
-                              </div>
-                            </div>
-                            <div className="c-content-item done">
-                              <div className="c-citem-icon"><IcCheck size={12}/></div>
-                              <div>
-                                <div className="c-citem-title">Cuidados nas primeiras 24h</div>
-                                <div className="c-citem-desc">Visualizado</div>
-                              </div>
-                            </div>
-                            <div className="c-content-item pend">
-                              <div className="c-citem-icon">○</div>
-                              <div>
-                                <div className="c-citem-title">O que evitar na recuperação</div>
-                                <div className="c-citem-desc">Ainda não visualizado</div>
-                              </div>
-                            </div>
-                            <div className="c-content-item sched">
-                              <div className="c-citem-icon">○</div>
-                              <div>
-                                <div className="c-citem-title">Preparação para o retorno</div>
-                                <div className="c-citem-desc">Programado</div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-
-                      </div>
-                    </div>
-                  </main>
-                </div>
-
-              </div>
+              <ClinicDashboard
+                {...shared}
+                clinicFilter={clinicFilter}
+                setClinicFilter={setClinicFilter}
+                onSwitchToPatient={() => setAppMode('paciente')}
+              />
             </div>
 
           </div>
@@ -531,7 +343,826 @@ export default function App() {
   )
 }
 
-// ─── Componentes de navegação do App Paciente ──────────────────────────────────
+// ─── DASHBOARD CLÍNICA ─────────────────────────────────────────────────────────
+
+function ClinicDashboard({ dayLabel, selectedDay, isReturn, journey, medications, contentItems, messages, recentActivities, completedMeds, totalMeds, nextMed, medPct, visualizedContent, totalContent, pendingMessages, confirmMed, clinicFilter, setClinicFilter, onSwitchToPatient }) {
+  const [selectedPatient, setSelectedPatient] = useState('maria')
+
+  const totalPatients = 47
+  const inDayPatients = 38
+  const pendingPatients = 7
+  const awaitingTeam = pendingMessages > 0 ? 2 : 1  // sobe quando Maria envia mensagem
+
+  const patientsData = [
+    {
+      id: 'maria', initials: 'MH', name: 'Maria Helena S.',
+      condition: dayLabel,
+      statusKey: 'ok', statusLabel: `${completedMeds}/${totalMeds} aplicações confirmadas hoje`,
+      isLive: true,
+    },
+    ...OTHER_CLINIC_PATIENTS,
+  ]
+
+  const filteredPatients = patientsData.filter(p => {
+    if (clinicFilter === 'todos') return true
+    if (clinicFilter === 'emdia') return p.statusKey === 'ok'
+    if (clinicFilter === 'pendencias') return p.statusKey === 'warn' || p.statusKey === 'info'
+    if (clinicFilter === 'aguardando') return p.statusKey === 'msg' || (p.id === 'maria' && pendingMessages > 0)
+    return true
+  })
+
+  return (
+    <div className="d-dash">
+      <header className="d-dash-header">
+        <div className="d-dash-brand">
+          <span className="d-dash-title">Painel de Acompanhamento</span>
+          <span className="d-dash-sub">{totalPatients} pacientes em acompanhamento</span>
+        </div>
+        <div className="d-dash-tools">
+          <div className="d-dash-search">
+            <IcSearch size={14} color="#7a8694" />
+            <input type="text" placeholder="Buscar paciente" readOnly />
+          </div>
+        </div>
+      </header>
+
+      {/* Indicadores gerais */}
+      <div className="d-dash-overview">
+        <div className="d-dash-ov-item ov-ok">
+          <span className="ov-val">{inDayPatients}</span>
+          <span className="ov-lbl">Em dia</span>
+        </div>
+        <div className="d-dash-ov-item ov-warn">
+          <span className="ov-val">{pendingPatients}</span>
+          <span className="ov-lbl">Com pendências</span>
+        </div>
+        <div className="d-dash-ov-item ov-msg">
+          <span className="ov-val">{awaitingTeam + (pendingMessages > 0 ? 1 : 0)}</span>
+          <span className="ov-lbl">Aguardando equipe</span>
+        </div>
+      </div>
+
+      {/* Filtros */}
+      <div className="d-dash-filters">
+        {[
+          { id:'todos', label:'Todos' },
+          { id:'emdia', label:'Em dia' },
+          { id:'pendencias', label:'Com pendências' },
+          { id:'aguardando', label:'Aguardando equipe' },
+        ].map(f => (
+          <button key={f.id} className={`d-dash-filter-btn${clinicFilter===f.id?' active':''}`} onClick={() => setClinicFilter(f.id)}>
+            {f.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="d-dash-body">
+
+        {/* Sidebar */}
+        <aside className="d-dash-sidebar">
+          <div className="d-dash-plist">
+            {filteredPatients.map(p => (
+              <button key={p.id} className={`d-dash-pcard${selectedPatient===p.id?' active':''}`} onClick={() => setSelectedPatient(p.id)}>
+                <div className="d-avatar d-avatar-sm" style={p.id !== 'maria' ? {background:'#7a8694'} : undefined}>{p.initials}</div>
+                <div className="d-dash-pinfo">
+                  <div className="d-dash-pname">{p.name}</div>
+                  <div className="d-dash-psub">{p.condition}</div>
+                  <div className={`d-dash-pstatus st-${p.statusKey}`}>
+                    <span className={`dot dot-${p.statusKey === 'ok' ? 'ok' : p.statusKey === 'warn' ? 'warn' : p.statusKey === 'msg' ? 'info' : 'info'}`} />
+                    {p.id === 'maria' && pendingMessages > 0 ? `${pendingMessages} mensagem aguardando` : p.statusLabel}
+                  </div>
+                </div>
+              </button>
+            ))}
+          </div>
+        </aside>
+
+        {/* Painel principal */}
+        <main className="d-dash-main">
+          {selectedPatient === 'maria'
+            ? <MariaPanel
+                dayLabel={dayLabel} selectedDay={selectedDay} isReturn={isReturn}
+                medications={medications} contentItems={contentItems}
+                messages={messages} recentActivities={recentActivities}
+                completedMeds={completedMeds} totalMeds={totalMeds}
+                medPct={medPct} visualizedContent={visualizedContent}
+                totalContent={totalContent} pendingMessages={pendingMessages}
+              />
+            : <OtherPatientPanel patient={OTHER_CLINIC_PATIENTS.find(p => p.id === selectedPatient)} />
+          }
+        </main>
+      </div>
+    </div>
+  )
+}
+
+function MariaPanel({ dayLabel, selectedDay, isReturn, medications, contentItems, messages, recentActivities, completedMeds, totalMeds, medPct, visualizedContent, totalContent, pendingMessages }) {
+  const adherenceJourney = 93
+
+  // Gráfico de adesão por dia (D3 é calculado ao vivo)
+  const chartData = [
+    { d: 'D1', pct: 100 },
+    { d: 'D2', pct: 88 },
+    { d: 'D3', pct: medPct, active: true },
+    { d: 'D4', pct: null },
+    { d: 'D5', pct: null },
+    { d: 'D6', pct: null },
+    { d: 'D7', pct: null },
+  ]
+
+  const pendingMed = medications.find(m => m.status === 'next')
+  const hasPending = pendingMed !== null
+
+  return (
+    <>
+      {/* Hero */}
+      <div className="d-dash-hero">
+        <div className="d-dash-hero-info">
+          <div className="d-avatar d-avatar-lg">MH</div>
+          <div>
+            <div className="d-dash-hero-name">Maria Helena S.</div>
+            <div className="d-dash-hero-sub">{dayLabel}</div>
+            <div className="d-dash-hero-meta">
+              <span className="dot dot-ok" /> Em acompanhamento <span className="meta-sep">•</span> Última atividade há poucos minutos
+            </div>
+          </div>
+        </div>
+        <div className="d-dash-minis">
+          <div className="d-dash-mini">
+            <span className="m-val">{completedMeds}/{totalMeds}</span>
+            <span className="m-lbl">Aplicações confirmadas</span>
+          </div>
+          <div className="d-dash-mini">
+            <span className="m-val">{medPct}%</span>
+            <span className="m-lbl">Adesão registrada</span>
+          </div>
+          <div className="d-dash-mini">
+            <span className="m-val">{visualizedContent}/{totalContent}</span>
+            <span className="m-lbl">Conteúdos</span>
+          </div>
+          <div className="d-dash-mini">
+            <span className="m-val">{pendingMessages}</span>
+            <span className="m-lbl">Mensagens</span>
+          </div>
+        </div>
+      </div>
+
+      <div className="d-dash-grid">
+
+        {/* Coluna 1 */}
+        <div className="c-card-col">
+
+          {/* Pendências */}
+          <div className="c-card">
+            <div className="c-card-header">Pendências da jornada</div>
+            {hasPending
+              ? <div className="c-alert-box warn">
+                  <span className="dot dot-warn" />
+                  <div>
+                    <div className="c-alert-title">Aplicação das {pendingMed?.time} ainda não confirmada</div>
+                    <div className="c-alert-desc">{pendingMed?.name} · Status operacional da jornada.</div>
+                  </div>
+                </div>
+              : <div className="c-alert-box ok">
+                  <span className="dot dot-ok" />
+                  <div>
+                    <div className="c-alert-title">Nenhuma pendência operacional</div>
+                    <div className="c-alert-desc">Aplicações em dia conforme a jornada.</div>
+                  </div>
+                </div>
+            }
+            {pendingMessages > 0 && (
+              <div className="c-alert-box msg" style={{marginTop:8}}>
+                <span className="dot dot-info" />
+                <div>
+                  <div className="c-alert-title">{pendingMessages} mensagem aguardando resposta da equipe</div>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Mensagens */}
+          {messages.length > 0 && (
+            <div className="c-card">
+              <div className="c-card-header">Mensagens recebidas</div>
+              <div className="c-msg-list">
+                {messages.map(m => (
+                  <div key={m.id} className="c-msg-item">
+                    <div className="c-msg-header">
+                      <span className="c-msg-who">Maria Helena</span>
+                      <span className="c-msg-time">{m.time}</span>
+                    </div>
+                    <span className="c-msg-topic-badge">{m.topic}</span>
+                    <div className="c-msg-text">"{m.text}"</div>
+                    <button className="c-msg-reply">Responder</button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Atividades recentes */}
+          <div className="c-card">
+            <div className="c-card-header">Atividades recentes</div>
+            <div className="c-recent">
+              {recentActivities.map((act, i) => (
+                <div key={i} className="c-recent-item">
+                  <span className="c-recent-time">{act.time}</span>
+                  <span className={`c-recent-label ${act.type === 'med' ? 'med' : act.type === 'msg' ? 'msg' : ''}`}>
+                    {act.type === 'med' ? '✓' : act.type === 'msg' ? '💬' : '●'} {act.label}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Coluna 2 */}
+        <div className="c-card-col">
+
+          {/* Timeline de hoje */}
+          <div className="c-card">
+            <div className="c-card-header">Jornada de hoje</div>
+            <div className="c-timeline">
+              {medications.slice(0, 6).map((m, i) => (
+                <div key={m.id} className={`c-tl-item ${m.status === 'done' ? 'done' : m.status === 'next' ? 'upcoming' : 'pending'}`}>
+                  <div className="c-tl-dot">{m.status === 'done' && <IcCheck size={10} />}</div>
+                  <div className="c-tl-content">
+                    <span className="c-tl-time">{m.status === 'done' ? m.completedAt : m.time}</span>
+                    <span className="c-tl-title">
+                      {m.status === 'done' ? 'Aplicação confirmada' : m.status === 'next' ? 'Próxima aplicação' : 'Aplicação programada'}
+                    </span>
+                    <span className="c-tl-desc">{m.name}</span>
+                  </div>
+                </div>
+              ))}
+              {contentItems.filter(c => c.status === 'visualizado' && c.completedAt && c.day !== 'DIA 1' && c.day !== 'DIA 2').map(c => (
+                <div key={c.id} className="c-tl-item done">
+                  <div className="c-tl-dot"><IcCheck size={10} /></div>
+                  <div className="c-tl-content">
+                    <span className="c-tl-time">{c.completedAt}</span>
+                    <span className="c-tl-title">Conteúdo visualizado</span>
+                    <span className="c-tl-desc">{c.title}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Conteúdos e adesão */}
+          <div className="c-card">
+            <div className="c-card-header">Conteúdos enviados</div>
+            <div className="c-content-list">
+              {contentItems.map(c => (
+                <div key={c.id} className={`c-content-item ${c.status === 'visualizado' ? 'done' : c.status === 'programado' ? 'sched' : 'pend'}`}>
+                  <div className="c-citem-icon">{c.status === 'visualizado' ? <IcCheck size={12}/> : '○'}</div>
+                  <div>
+                    <div className="c-citem-title">{c.title}</div>
+                    <div className="c-citem-desc">
+                      {c.status === 'visualizado' ? `Visualizado${c.completedAt ? ` às ${c.completedAt}` : ''}` : c.status === 'recomendado' ? 'Recomendado hoje' : 'Programado'}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Adesão registrada (gráfico) */}
+          <div className="c-card">
+            <div className="c-card-header">Adesão registrada — jornada</div>
+            <div className="c-evo-chart">
+              {chartData.map((b, i) => (
+                <div key={i} className={`c-evo-bar ${b.pct !== null ? 'filled' : 'empty'}${b.active ? ' active-day' : ''}`}
+                  style={b.pct !== null ? { '--bar-h': `${Math.max(b.pct, 20)}%` } : {}}>
+                  <span className="c-evo-pct">{b.pct !== null ? `${b.pct}%` : '—'}</span>
+                  <span className="c-evo-day">{b.d}</span>
+                </div>
+              ))}
+            </div>
+            <div className="c-evo-stats">
+              <div className="c-evo-stat"><span>Geral</span> {adherenceJourney}%</div>
+              <div className="c-evo-stat"><span>Hoje</span> {medPct}%</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      {/* Retorno: resumo extra */}
+      {isReturn && (
+        <div className="c-card" style={{marginTop:12}}>
+          <div className="c-card-header">Resumo para o retorno</div>
+          <div style={{padding:'8px 0',display:'grid',gridTemplateColumns:'1fr 1fr 1fr',gap:12}}>
+            <div className="d-dash-mini"><span className="m-val">91%</span><span className="m-lbl">Aplicações confirmadas</span></div>
+            <div className="d-dash-mini"><span className="m-val">4/4</span><span className="m-lbl">Orientações visualizadas</span></div>
+            <div className="d-dash-mini"><span className="m-val">{messages.length}</span><span className="m-lbl">Mensagens enviadas</span></div>
+          </div>
+        </div>
+      )}
+    </>
+  )
+}
+
+function OtherPatientPanel({ patient }) {
+  if (!patient) return null
+  return (
+    <div style={{padding:'20px',textAlign:'center',color:'#7a8694'}}>
+      <div className="d-avatar d-avatar-lg" style={{background:'#7a8694',margin:'0 auto 12px'}}>{patient.initials}</div>
+      <div style={{fontWeight:700,color:'#1a2634',marginBottom:4}}>{patient.name}</div>
+      <div style={{fontSize:'0.75rem',marginBottom:8}}>{patient.condition}</div>
+      <div className={`d-dash-pstatus st-${patient.statusKey}`} style={{justifyContent:'center'}}>
+        <span className={`dot dot-${patient.statusKey === 'ok' ? 'ok' : patient.statusKey === 'warn' ? 'warn' : 'info'}`} />
+        {patient.statusLabel}
+      </div>
+      <p style={{fontSize:'0.7rem',color:'#b0b8c2',marginTop:20}}>Demonstração: selecione Maria Helena para ver o painel completo.</p>
+    </div>
+  )
+}
+
+// ─── TELA HOME PACIENTE ────────────────────────────────────────────────────────
+
+function HomeScreen({ dayLabel, nextMed, confirmMed, completedMeds, totalMeds, medPct, medications, go, setShowMsgScreen }) {
+  const confirmedToday = medications.filter(m => m.status === 'done').length
+  const progressPct = Math.round((confirmedToday / medications.length) * 100)
+
+  return (
+    <>
+      <AppBar rightSlot={<button className="app-bell-btn"><IcBell /></button>} />
+      <div className="app-scroll">
+        <div className="app-greeting">
+          <div className="d-avatar d-avatar-sm">MH</div>
+          <div>
+            <div className="app-greeting-name">Olá, Maria Helena</div>
+            <div className="app-greeting-sub">{dayLabel}</div>
+          </div>
+        </div>
+
+        {/* Card próxima medicação */}
+        {nextMed ? (
+          <div className="app-care-card">
+            <div className="app-care-header">
+              <span className="app-care-label">PRÓXIMA MEDICAÇÃO</span>
+              <span className="app-care-today">{nextMed.time}</span>
+            </div>
+            <div className="app-care-main">{nextMed.name}</div>
+            <div className="app-care-note">
+              Próxima aplicação programada para {nextMed.time}
+            </div>
+            <button className="app-care-btn" onClick={() => confirmMed(nextMed.id)}>
+              <IcCheck /> Já apliquei
+            </button>
+          </div>
+        ) : (
+          <div className="app-care-card app-care-done-card">
+            <IcCheck size={16} />
+            <div>
+              <div style={{fontWeight:700,fontSize:'0.8rem',color:'#004d80'}}>Todas as aplicações de hoje confirmadas</div>
+              <div style={{fontSize:'0.65rem',color:'#59636e',marginTop:2}}>Excelente adesão registrada!</div>
+            </div>
+          </div>
+        )}
+
+        {/* Régua do dia */}
+        <div className="app-day-track">
+          <div className="app-day-track-header">
+            <span className="app-day-track-label">MEDICAÇÕES DE HOJE</span>
+            <span className="app-day-track-count">{confirmedToday} de {medications.length} confirmadas</span>
+          </div>
+          <div className="app-med-ruler">
+            {medications.map(m => (
+              <div key={m.id} className={`app-ruler-dot ruler-${m.status}`} title={`${m.time} · ${m.name}`}>
+                {m.status === 'done' && <IcCheck size={6} />}
+              </div>
+            ))}
+          </div>
+          <div className="app-progress-bar" style={{margin:'6px 0 0'}}>
+            <div className="app-progress-fill" style={{width:`${progressPct}%`}} />
+          </div>
+          <div style={{display:'flex',justifyContent:'flex-end',marginTop:3}}>
+            <span style={{fontSize:'0.6rem',color:'#7a8694',fontWeight:600}}>{progressPct}%</span>
+          </div>
+        </div>
+
+        {/* Módulos de navegação rápida */}
+        <div className="app-modules">
+          <button className="app-module" onClick={() => go('cuidados')}>
+            <div className="app-module-icon-wrap mod-blue"><IcSteth size={15} /></div>
+            <span className="app-mod-title">Cuidados de hoje</span>
+            <span className="app-mod-sub">{medications.filter(m => m.status !== 'done').length} pendentes</span>
+            <div className="app-mod-dots"><span/><span/><span/></div>
+          </button>
+          <button className="app-module" onClick={() => go('video')}>
+            <div className="app-module-icon-wrap mod-teal"><IcPlay size={15} /></div>
+            <span className="app-mod-title">Vídeo orientativo</span>
+            <span className="app-mod-sub app-mod-badge">▶ 1 min</span>
+          </button>
+          <button className="app-module" onClick={() => setShowMsgScreen(true)}>
+            <div className="app-module-icon-wrap mod-slate"><IcMsg size={15} /></div>
+            <span className="app-mod-title">Falar com a equipe</span>
+            <span className="app-mod-sub">Enviar dúvida</span>
+          </button>
+          <button className="app-module" onClick={() => go('faq')}>
+            <div className="app-module-icon-wrap mod-grey"><IcFaq size={15} /></div>
+            <span className="app-mod-title">Dúvidas frequentes</span>
+            <span className="app-mod-sub">4 perguntas</span>
+          </button>
+        </div>
+      </div>
+    </>
+  )
+}
+
+// ─── TELA CUIDADOS PACIENTE ────────────────────────────────────────────────────
+
+function CuidadosScreen({ medications, careTasks, completedMeds, totalMeds, medPct, confirmMed, cuidadosTab, setCuidadosTab }) {
+
+  return (
+    <>
+      <AppBar />
+      <div className="app-scroll">
+        <div className="app-inner-tabs">
+          <button className={`app-inner-tab${cuidadosTab==='medicacoes'?' active':''}`} onClick={() => setCuidadosTab('medicacoes')}>Medicações</button>
+          <button className={`app-inner-tab${cuidadosTab==='cuidados'?' active':''}`} onClick={() => setCuidadosTab('cuidados')}>Cuidados Gerais</button>
+        </div>
+
+        {cuidadosTab === 'medicacoes' ? (
+          <>
+            <div className="app-section-header">
+              <span className="app-section-title">Medicações de hoje</span>
+              <span className="app-section-badge">{completedMeds}/{totalMeds}</span>
+            </div>
+            <div className="app-med-summary">
+              <div className="app-med-stat">
+                <span className="app-med-val">{completedMeds}/{totalMeds}</span>
+                <span className="app-med-lbl">aplicações confirmadas</span>
+              </div>
+              <div className="app-med-divider" />
+              <div className="app-med-stat">
+                <span className="app-med-val">{medPct}%</span>
+                <span className="app-med-lbl">adesão registrada</span>
+              </div>
+            </div>
+            <div className="app-med-timeline">
+              {medications.map((m, i) => {
+                const isDone = m.status === 'done'
+                const isNext = m.status === 'next'
+                const status = isDone ? 'done' : isNext ? 'next' : 'scheduled'
+                return (
+                  <div key={m.id} className={`app-med-item app-med-${status}`}>
+                    <div className="app-med-dot-col">
+                      <div className={`app-med-dot dot-${status}`}>{isDone && <IcCheck size={8} />}</div>
+                      {i < medications.length-1 && <div className="app-med-line" />}
+                    </div>
+                    <div className="app-med-info">
+                      <span className="app-med-time">{isDone ? m.completedAt : m.time}</span>
+                      <span className="app-med-name">{m.name}</span>
+                      {isDone && <span className="app-med-applied">Confirmado às {m.completedAt}</span>}
+                    </div>
+                    <span className={`app-med-badge badge-${status}`}>{isDone ? 'Confirmado' : isNext ? 'Próximo' : 'Programado'}</span>
+                    {isNext && <button className="app-task-action" onClick={() => confirmMed(m.id)}>Aplicar</button>}
+                  </div>
+                )
+              })}
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="app-section-header">
+              <span className="app-section-title">Cuidados gerais</span>
+              <span className="app-section-badge">{careTasks.filter(t => t.done).length}/{careTasks.length}</span>
+            </div>
+            <div className="app-task-list">
+              {careTasks.map(task => (
+                <div key={task.id} className={`app-task app-task-${task.done ? 'done' : 'pending'}`}>
+                  <div className={`app-task-check ${task.done ? 'checked' : ''}`}>{task.done && <IcCheck />}</div>
+                  <div className="app-task-body">
+                    <span className="app-task-label">{task.label}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+    </>
+  )
+}
+
+// ─── TELA CONTEÚDO PACIENTE ────────────────────────────────────────────────────
+
+function ConteudoScreen({ contentItems, visualizedContent, totalContent, markContentDone, go, conteudoTab, setConteudoTab }) {
+  const statusColors = { visualizado:'#007a8c', recomendado:'#004d80', novo:'#0077a8', programado:'#b0b8c2' }
+  const statusLabels = { visualizado:'Visualizado', recomendado:'Recomendado', novo:'Novo', programado:'Programado' }
+
+  return (
+    <>
+      <AppBar />
+      <div className="app-scroll">
+        <div className="app-inner-tabs">
+          <button className={`app-inner-tab${conteudoTab==='jornada'?' active':''}`} onClick={() => setConteudoTab('jornada')}>Jornada</button>
+          <button className={`app-inner-tab${conteudoTab==='orientacoes'?' active':''}`} onClick={() => setConteudoTab('orientacoes')}>Orientações</button>
+        </div>
+
+        {conteudoTab === 'jornada' ? (
+          <>
+            <div className="app-section-header">
+              <span className="app-section-title">Conteúdos da jornada</span>
+              <span className="app-section-badge">{visualizedContent}/{totalContent} vistos</span>
+            </div>
+            <div style={{padding:'0 12px 6px'}}>
+              <div className="app-progress-bar">
+                <div className="app-progress-fill" style={{width:`${(visualizedContent/totalContent)*100}%`}} />
+              </div>
+            </div>
+            <div className="app-content-list">
+              {contentItems.map(item => (
+                <button
+                  key={item.id}
+                  className={`app-content-card ${item.status === 'programado' ? 'disabled' : ''}`}
+                  onClick={() => {
+                    if (item.isVideo && item.status !== 'programado') go('video')
+                  }}
+                >
+                  <div className="app-content-day-badge">{item.day}</div>
+                  <div className="app-content-row">
+                    <div className={`app-content-icon-wrap cw-${item.status}`}>
+                      {item.isVideo ? <IcPlay size={14} /> : <IcDoc size={14} />}
+                    </div>
+                    <div className="app-content-body">
+                      <span className="app-content-title">{item.title}</span>
+                      <span className="app-content-sub">{item.type}</span>
+                    </div>
+                    <span className="app-content-status-badge" style={{color: statusColors[item.status]}}>
+                      {statusLabels[item.status]}
+                    </span>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="app-section-header"><span className="app-section-title">Orientações da sua jornada</span></div>
+            <div className="app-orientacoes">
+              {[
+                { period: 'Hoje', accent: '#004d80', items: ['Pingar o colírio nos horários indicados', 'Evitar tocar ou coçar os olhos'] },
+                { period: 'Amanhã', accent: '#0077a8', items: ['Manter os mesmos cuidados', 'Observar qualquer desconforto incomum'] },
+                { period: 'Próximos dias', accent: '#7a8694', items: ['Seguir o plano de medicação', 'Assistir às orientações recomendadas', 'Preparar-se para o retorno'] },
+              ].map((bloco, bi) => (
+                <div key={bi} className="app-orientacao-bloco">
+                  <div className="app-orientacao-period" style={{color: bloco.accent}}>
+                    <span className="app-orientacao-dot" style={{background: bloco.accent}} />{bloco.period}
+                  </div>
+                  <div className="app-orientacao-items">
+                    {bloco.items.map((item, ii) => (
+                      <div key={ii} className="app-orientacao-item">
+                        <IcChevRight size={10} color={bloco.accent} /><span>{item}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+    </>
+  )
+}
+
+// ─── TELA MENSAGEM PACIENTE ────────────────────────────────────────────────────
+
+function MessageScreen({ goBack, msgTopic, setMsgTopic, msgText, setMsgText, msgSent, sendMessage, messages }) {
+  const topics = ['Medicação', 'Cuidados', 'Retorno', 'Outra dúvida']
+  return (
+    <>
+      <AppBar onBack={goBack} title="Falar com a equipe" />
+      <div className="app-scroll">
+        <div style={{padding:'10px 12px'}}>
+          {messages.length > 0 && (
+            <div style={{marginBottom:12}}>
+              <div className="app-section-title" style={{fontSize:'0.65rem',padding:'0 0 6px'}}>Mensagens enviadas</div>
+              {messages.map(m => (
+                <div key={m.id} className="app-sent-msg">
+                  <div className="app-sent-header">
+                    <span className="c-msg-topic-badge">{m.topic}</span>
+                    <span style={{fontSize:'0.6rem',color:'#7a8694'}}>{m.time}</span>
+                  </div>
+                  <div style={{fontSize:'0.7rem',color:'#3a4a5a',marginTop:4}}>"{m.text}"</div>
+                  <div style={{fontSize:'0.6rem',color:'#007a8c',marginTop:4}}>✓ Mensagem enviada à equipe</div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          <div className="app-section-title" style={{fontSize:'0.65rem',padding:'0 0 8px'}}>Nova mensagem</div>
+          <div className="app-msg-topics">
+            {topics.map(t => (
+              <button key={t} className={`app-msg-topic-btn${msgTopic===t?' active':''}`} onClick={() => setMsgTopic(t)}>{t}</button>
+            ))}
+          </div>
+          <textarea
+            className="app-msg-textarea"
+            placeholder="Escreva sua dúvida..."
+            value={msgText}
+            onChange={e => setMsgText(e.target.value)}
+            rows={4}
+          />
+          {msgSent
+            ? <div className="app-care-done"><IcCheck /><span>Mensagem enviada à equipe</span></div>
+            : <button className="app-care-btn" style={{width:'100%',marginTop:8}} onClick={sendMessage}>
+                Enviar mensagem
+              </button>
+          }
+        </div>
+      </div>
+    </>
+  )
+}
+
+// ─── TELA PERFIL PACIENTE ──────────────────────────────────────────────────────
+
+function PerfilScreen({ dayLabel, completedMeds, totalMeds, medPct, visualizedContent, totalContent, messages }) {
+  const milestones = [
+    { label: 'Dia 1', note: 'Jornada iniciada' },
+    { label: 'Dia 2', note: 'Primeiro conteúdo concluído' },
+    { label: 'Dia 3', note: 'Medicação confirmada · Hoje', active: true },
+    { label: 'Retorno', note: '20 mai · 10:30', next: true },
+  ]
+  return (
+    <>
+      <AppBar />
+      <div className="app-scroll">
+        <div className="app-profile-hero">
+          <div className="d-avatar d-avatar-xl">MH</div>
+          <div className="app-profile-name">Maria Helena</div>
+          <div className="app-profile-status">{dayLabel}</div>
+          <div className="app-profile-day-badge">Dia 3 de 7</div>
+        </div>
+
+        <div className="app-profile-stats">
+          <div className="app-profile-stat">
+            <span className="app-pstat-val">{medPct}%</span>
+            <span className="app-pstat-lbl">Adesão registrada</span>
+          </div>
+          <div className="app-profile-stat">
+            <span className="app-pstat-val">{completedMeds}/{totalMeds}</span>
+            <span className="app-pstat-lbl">Aplicações confirmadas</span>
+          </div>
+          <div className="app-profile-stat">
+            <span className="app-pstat-val">{visualizedContent}/{totalContent}</span>
+            <span className="app-pstat-lbl">Conteúdos vistos</span>
+          </div>
+          <div className="app-profile-stat">
+            <span className="app-pstat-val">{messages.length}</span>
+            <span className="app-pstat-lbl">Mensagens enviadas</span>
+          </div>
+        </div>
+
+        <div style={{padding:'0 12px 10px'}}>
+          <div className="app-profile-appt">
+            <IcCalendar size={14} color="#004d80" />
+            <div>
+              <div style={{fontSize:'0.62rem',fontWeight:600,color:'#1a2634'}}>Próximo retorno</div>
+              <div style={{fontSize:'0.65rem',color:'#004d80',fontWeight:700,marginTop:1}}>20 mai · 10:30</div>
+            </div>
+          </div>
+        </div>
+
+        {/* Mini timeline da jornada */}
+        <div style={{padding:'0 12px 16px'}}>
+          <div className="app-section-title" style={{fontSize:'0.62rem',marginBottom:10}}>Sua jornada</div>
+          <div className="app-journey-tl">
+            {milestones.map((m, i) => (
+              <div key={i} className={`app-jmile ${m.active ? 'active' : m.next ? 'next' : 'done'}`}>
+                <div className="app-jmile-dot" />
+                {i < milestones.length - 1 && <div className="app-jmile-line" />}
+                <div className="app-jmile-label">{m.label}</div>
+                <div className="app-jmile-note">{m.note}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </>
+  )
+}
+
+// ─── TELA VÍDEO ────────────────────────────────────────────────────────────────
+
+function VideoScreen({ goBack, contentItems, markContentDone }) {
+  const videoItem = contentItems.find(c => c.id === 'ct3') || contentItems[0]
+  const isWatched = videoItem?.status === 'visualizado'
+
+  return (
+    <>
+      <AppBar onBack={goBack} title="Vídeo orientativo" />
+      <div className="app-scroll">
+        <div style={{padding:'10px 12px 0'}}>
+          <div className="app-video-badges">
+            <span className="app-video-badge">▶ 1 min</span>
+            <span className="app-video-badge">Orientação da equipe</span>
+          </div>
+          <div className="app-video-title">Como aplicar o colírio corretamente</div>
+          <div className="app-video-sub">Veja em poucos segundos a forma correta de aplicar o colírio sem encostar o frasco nos olhos.</div>
+        </div>
+        <div className="app-video-player">
+          <video controls playsInline style={{ width:'100%', height:'100%', display:'block', objectFit:'cover' }} src="./video.mp4" />
+        </div>
+        <div style={{padding:'10px 12px 0'}}>
+          <div className="app-video-tips-title">O que lembrar</div>
+          <div className="app-video-tips">
+            {['1 gota é suficiente','Evite encostar o frasco nos olhos','Feche suavemente após aplicar'].map((tip,i) => (
+              <div key={i} className="app-video-tip">
+                <span className="app-video-tip-num">{i+1}</span><span>{tip}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div style={{padding:'10px 12px 12px'}}>
+          {isWatched
+            ? <div className="app-care-done"><IcCheck /><span>Conteúdo visualizado</span></div>
+            : <button className="app-care-btn" onClick={() => markContentDone('ct3')}>
+                <IcCheck /> Marcar como assistido
+              </button>
+          }
+        </div>
+      </div>
+    </>
+  )
+}
+
+// ─── TELA FAQ ─────────────────────────────────────────────────────────────────
+
+function FAQScreen({ goBack, faqOpen, setFaqOpen }) {
+  return (
+    <>
+      <AppBar onBack={goBack} title="Dúvidas frequentes" />
+      <div className="app-scroll">
+        <div style={{padding:'10px 12px'}}>
+          {FAQ_ITEMS.map(item => (
+            <div key={item.id} className="app-faq-item">
+              <button className={`app-faq-q ${faqOpen===item.id?'open':''}`} onClick={() => setFaqOpen(faqOpen===item.id ? null : item.id)}>
+                <span>{item.q}</span><span className="app-faq-chevron">{faqOpen===item.id ? '∧' : '∨'}</span>
+              </button>
+              {faqOpen===item.id && <div className="app-faq-a">{item.a}</div>}
+            </div>
+          ))}
+        </div>
+      </div>
+    </>
+  )
+}
+
+// ─── TELA RETORNO ─────────────────────────────────────────────────────────────
+
+function ReturnScreen({ completedMeds, totalMeds, medPct, visualizedContent, totalContent, messages }) {
+  const milestones = [
+    { d: 'Dia 1', note: 'Jornada iniciada' },
+    { d: 'Dia 3', note: 'Orientação atualizada' },
+    { d: 'Dia 5', note: 'Novo conteúdo disponibilizado' },
+    { d: 'Dia 7', note: 'Retorno programado' },
+  ]
+  return (
+    <div className="app-screen-return">
+      <AppBar />
+      <div className="app-scroll">
+        <div style={{padding:'16px 14px'}}>
+          <div className="app-return-title">Resumo da jornada</div>
+          <div className="app-return-stats">
+            <div className="app-return-stat"><span className="app-return-val">91%</span><span className="app-return-label">Aplicações confirmadas</span></div>
+            <div className="app-return-stat"><span className="app-return-val">{visualizedContent}/4</span><span className="app-return-label">Orientações vistas</span></div>
+            <div className="app-return-stat"><span className="app-return-val">{messages.length}</span><span className="app-return-label">Mensagens enviadas</span></div>
+          </div>
+          <div className="app-return-appointment">
+            <IcCalendar color="#004d80" />
+            <div>
+              <div style={{fontSize:'0.65rem',fontWeight:600,color:'#1a2634'}}>Próxima consulta</div>
+              <div style={{fontSize:'0.65rem',fontWeight:700,color:'#004d80',marginTop:1}}>20 mai · 10:30</div>
+            </div>
+          </div>
+          <div className="app-return-progress">
+            <div className="app-return-progress-label"><span>Adesão registrada</span><span>91%</span></div>
+            <div className="app-return-progress-bar"><div className="app-return-progress-fill" style={{width:'91%'}} /></div>
+          </div>
+          <div className="app-section-header" style={{paddingTop:12}}><span className="app-section-title">Histórico da jornada</span></div>
+          <div className="app-journey-tl" style={{paddingTop:4}}>
+            {milestones.map((m, i) => (
+              <div key={i} className="app-jmile done">
+                <div className="app-jmile-dot" />
+                {i < milestones.length-1 && <div className="app-jmile-line" />}
+                <div className="app-jmile-label">{m.d}</div>
+                <div className="app-jmile-note">{m.note}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+// ─── Componentes de UI ─────────────────────────────────────────────────────────
 
 function BottomNav({ active, onNav }) {
   const items = [
@@ -570,357 +1201,6 @@ function AppBar({ onBack, title, rightSlot }) {
   )
 }
 
-// ─── TELA HOME PACIENTE ────────────────────────────────────────────────────────
-
-function HomeScreen({ day, medDone, setMedDone, go, completedCount, pendingCount, contentSeen }) {
-  const progress = completedCount / day.totalTasks
-  return (
-    <>
-      <AppBar />
-      <div className="app-scroll">
-        <div className="app-greeting">
-          <div className="d-avatar d-avatar-sm">MH</div>
-          <div>
-            <div className="app-greeting-name">Olá, Maria Helena</div>
-            <div className="app-greeting-sub">{day.status}</div>
-          </div>
-        </div>
-
-        {day.nextCare && (
-          <div className="app-care-card">
-            <div className="app-care-header">
-              <span className="app-care-label">Próximo cuidado</span>
-              <span className="app-care-today">Hoje</span>
-            </div>
-            <div className="app-care-main">{day.nextCare}</div>
-            <div className="app-care-note">Mantenha sua recuperação no caminho certo.</div>
-            {medDone
-              ? <div className="app-care-done"><IcCheck /><span>Aplicado às {day.appliedTime||'08:03'}</span><span className="app-care-done-note">Cuidado registrado</span></div>
-              : <button className="app-care-btn" onClick={() => setMedDone(true)}><IcCheck /> Já apliquei</button>
-            }
-          </div>
-        )}
-
-        <div className="app-day-progress">
-          <div className="app-day-progress-label">
-            <span>{completedCount} de {day.totalTasks} cuidados concluídos</span>
-            <span className="app-day-progress-pct">{Math.round(progress*100)}%</span>
-          </div>
-          <div className="app-progress-bar"><div className="app-progress-fill" style={{width:`${progress*100}%`}} /></div>
-        </div>
-
-        <div className="app-modules">
-          <button className="app-module" onClick={() => go('cuidados')}>
-            <div className="app-module-icon-wrap mod-blue"><IcSteth size={15} /></div>
-            <span className="app-mod-title">Cuidados de hoje</span>
-            <span className="app-mod-sub">{pendingCount} pendentes</span>
-            <div className="app-mod-dots"><span/><span/><span/></div>
-          </button>
-          <button className="app-module" onClick={() => go('video')}>
-            <div className="app-module-icon-wrap mod-teal"><IcPlay size={15} /></div>
-            <span className="app-mod-title">Vídeo orientativo</span>
-            <span className="app-mod-sub app-mod-badge">▶ 1 min</span>
-          </button>
-          <button className="app-module" onClick={() => go('consulta')}>
-            <div className="app-module-icon-wrap mod-slate"><IcCalendar size={15} /></div>
-            <span className="app-mod-title">Próxima consulta</span>
-            <span className="app-mod-sub">{day.nextAppointment}</span>
-          </button>
-          <button className="app-module" onClick={() => go('faq')}>
-            <div className="app-module-icon-wrap mod-grey"><IcFaq size={15} /></div>
-            <span className="app-mod-title">Dúvidas frequentes</span>
-            <span className="app-mod-sub">4 perguntas</span>
-          </button>
-        </div>
-      </div>
-    </>
-  )
-}
-
-// ─── TELA CUIDADOS PACIENTE ────────────────────────────────────────────────────
-
-function CuidadosScreen({ day, tasks, meds, medDone, setMedDone, completedCount, cuidadosTab, setCuidadosTab }) {
-  const progress = completedCount / day.totalTasks
-  return (
-    <>
-      <AppBar />
-      <div className="app-scroll">
-        <div className="app-inner-tabs">
-          <button className={`app-inner-tab${cuidadosTab==='hoje'?' active':''}`} onClick={() => setCuidadosTab('hoje')}>Hoje</button>
-          <button className={`app-inner-tab${cuidadosTab==='medicacao'?' active':''}`} onClick={() => setCuidadosTab('medicacao')}>Medicação</button>
-        </div>
-
-        {cuidadosTab === 'hoje' ? (
-          <>
-            <div className="app-section-header">
-              <span className="app-section-title">Cuidados de hoje</span>
-              <span className="app-section-badge">{completedCount}/{day.totalTasks}</span>
-            </div>
-            <div style={{padding:'0 12px 8px'}}><div className="app-progress-bar"><div className="app-progress-fill" style={{width:`${progress*100}%`}} /></div></div>
-            <div className="app-task-list">
-              {tasks.map(task => {
-                const isDone = task.isMedToggle ? (task.done || medDone) : task.done
-                const status = isDone ? 'done' : task.isUpcoming ? 'upcoming' : 'pending'
-                return (
-                  <div key={task.id} className={`app-task app-task-${status}`}>
-                    <div className={`app-task-check ${isDone?'checked':''}`}>{isDone && <IcCheck />}</div>
-                    <div className="app-task-body">
-                      {task.time && <span className="app-task-time">{task.time}</span>}
-                      <span className="app-task-label">{task.label}</span>
-                    </div>
-                    <div className={`app-task-status-dot dot-${status}`} />
-                    {task.isMedToggle && !isDone && (
-                      <button className="app-task-action" onClick={() => setMedDone(true)}>Aplicar</button>
-                    )}
-                  </div>
-                )
-              })}
-            </div>
-          </>
-        ) : (
-          <>
-            <div className="app-section-header"><span className="app-section-title">Medicação</span></div>
-            <div className="app-med-summary">
-              <div className="app-med-stat"><span className="app-med-val">{medDone?2:1}/3</span><span className="app-med-lbl">doses de hoje</span></div>
-              <div className="app-med-divider" />
-              <div className="app-med-stat"><span className="app-med-val">{medDone?67:33}%</span><span className="app-med-lbl">adesão do dia</span></div>
-            </div>
-            <div className="app-med-timeline">
-              {meds.map((m, i) => {
-                const isDone = m.status === 'done_fixed' || (m.isMedToggle && medDone)
-                const isNext = m.status === 'next' && !isDone
-                const status = isDone ? 'done' : isNext ? 'next' : 'scheduled'
-                return (
-                  <div key={i} className={`app-med-item app-med-${status}`}>
-                    <div className="app-med-dot-col">
-                      <div className={`app-med-dot dot-${status}`}>{isDone && <IcCheck />}</div>
-                      {i < meds.length-1 && <div className="app-med-line" />}
-                    </div>
-                    <div className="app-med-info">
-                      <span className="app-med-time">{m.time}</span>
-                      <span className="app-med-name">Colírio <IcDrop size={10} /></span>
-                    </div>
-                    <span className={`app-med-badge badge-${status}`}>{isDone ? 'Aplicado' : isNext ? 'Próximo' : 'Programado'}</span>
-                    {m.isMedToggle && !medDone && <button className="app-task-action" onClick={() => setMedDone(true)}>Aplicar</button>}
-                  </div>
-                )
-              })}
-            </div>
-          </>
-        )}
-      </div>
-    </>
-  )
-}
-
-// ─── TELA CONTEÚDO PACIENTE ────────────────────────────────────────────────────
-
-function ConteudoScreen({ contentSeen, day, videoWatched, go, conteudoTab, setConteudoTab }) {
-  const statusColors = { visto:'#007a8c', recomendado:'#004d80', novo:'#0077a8', proximo:'#b0b8c2' }
-  const statusLabels = { visto:'Visto', recomendado:'Recomendado', novo:'Novo', proximo:'Em breve' }
-  const items = CONTENT_ITEMS.map(c => c.id === 1 ? { ...c, status: videoWatched ? 'visto' : c.status } : c)
-
-  return (
-    <>
-      <AppBar />
-      <div className="app-scroll">
-        <div className="app-inner-tabs">
-          <button className={`app-inner-tab${conteudoTab==='videos'?' active':''}`} onClick={() => setConteudoTab('videos')}>Vídeos e Materiais</button>
-          <button className={`app-inner-tab${conteudoTab==='orientacoes'?' active':''}`} onClick={() => setConteudoTab('orientacoes')}>Orientações</button>
-        </div>
-
-        {conteudoTab === 'videos' ? (
-          <>
-            <div className="app-section-header">
-              <span className="app-section-title">Conteúdos recomendados</span>
-              <span className="app-section-badge">{contentSeen}/{day.totalContent} vistos</span>
-            </div>
-            <div style={{padding:'0 12px 6px'}}><div className="app-progress-bar"><div className="app-progress-fill" style={{width:`${(contentSeen/day.totalContent)*100}%`}} /></div></div>
-            <div className="app-content-list">
-              {items.map(item => (
-                <button key={item.id} className={`app-content-card ${item.status==='proximo'?'disabled':''}`} onClick={() => item.isVideo && item.status !== 'proximo' && go('video')}>
-                  <div className={`app-content-icon-wrap cw-${item.status}`}>{item.isVideo ? <IcPlay size={14} /> : <IcDoc size={14} />}</div>
-                  <div className="app-content-body"><span className="app-content-title">{item.title}</span><span className="app-content-sub">{item.sub}</span></div>
-                  <span className="app-content-status-badge" style={{color: statusColors[item.status]}}>{statusLabels[item.status]}</span>
-                </button>
-              ))}
-            </div>
-          </>
-        ) : (
-          <>
-            <div className="app-section-header"><span className="app-section-title">Orientações da sua jornada</span></div>
-            <div className="app-orientacoes">
-              {ORIENTACOES.map((bloco, bi) => (
-                <div key={bi} className="app-orientacao-bloco">
-                  <div className="app-orientacao-period" style={{color: bloco.accent}}><span className="app-orientacao-dot" style={{background: bloco.accent}} />{bloco.period}</div>
-                  <div className="app-orientacao-items">
-                    {bloco.items.map((item, ii) => <div key={ii} className="app-orientacao-item"><IcChevRight size={10} color={bloco.accent} /><span>{item}</span></div>)}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </>
-        )}
-      </div>
-    </>
-  )
-}
-
-// ─── TELA PERFIL PACIENTE ──────────────────────────────────────────────────────
-
-function PerfilScreen({ day, completedCount, contentSeen, medDone, videoWatched, recentActivity }) {
-  const progress = day.dayNumber / 7
-  return (
-    <>
-      <AppBar />
-      <div className="app-scroll">
-        <div className="app-profile-hero">
-          <div className="d-avatar d-avatar-xl">MH</div>
-          <div className="app-profile-name">Maria Helena</div>
-          <div className="app-profile-status">{day.status}</div>
-          <div className="app-profile-day-badge">{day.dayLabel}</div>
-        </div>
-        <div style={{padding:'0 12px 4px'}}>
-          <div className="app-day-progress-label"><span style={{fontSize:'0.58rem',color:'#7a8694'}}>Progresso da jornada</span><span className="app-day-progress-pct">{day.dayNumber}/7 dias</span></div>
-          <div className="app-progress-bar large"><div className="app-progress-fill" style={{width:`${progress*100}%`}} /></div>
-        </div>
-        <div className="app-profile-stats">
-          <div className="app-profile-stat"><span className="app-pstat-val">{completedCount}</span><span className="app-pstat-lbl">Cuidados concluídos</span></div>
-          <div className="app-profile-stat"><span className="app-pstat-val">{contentSeen}</span><span className="app-pstat-lbl">Conteúdos vistos</span></div>
-          <div className="app-profile-stat"><span className="app-pstat-val">{day.adherence}%</span><span className="app-pstat-lbl">Adesão</span></div>
-        </div>
-        <div style={{padding:'0 12px 10px'}}>
-          <div className="app-profile-appt">
-            <IcCalendar size={14} color="#004d80" />
-            <div>
-              <div style={{fontSize:'0.62rem',fontWeight:600,color:'#1a2634'}}>Próxima consulta</div>
-              <div style={{fontSize:'0.65rem',color:'#004d80',fontWeight:700,marginTop:1}}>{day.nextAppointmentDate}</div>
-            </div>
-          </div>
-        </div>
-        <div className="app-section-header"><span className="app-section-title">Atividades recentes</span></div>
-        <div className="app-recent-list">
-          {recentActivity.map((act, i) => <div key={i} className="app-recent-item"><span className="app-recent-time">{act.time}</span><span className="app-recent-label">{act.label}</span></div>)}
-        </div>
-      </div>
-    </>
-  )
-}
-
-// ─── TELA VÍDEO PACIENTE ──────────────────────────────────────────────────────
-
-function VideoScreen({ goBack, videoWatched, setVideoWatched }) {
-  return (
-    <>
-      <AppBar onBack={goBack} title="Vídeo orientativo" />
-      <div className="app-scroll">
-        <div style={{padding:'10px 12px 0'}}>
-          <div className="app-video-badges"><span className="app-video-badge">▶ 1 min</span><span className="app-video-badge">Orientação da equipe</span></div>
-          <div className="app-video-title">Como aplicar o colírio corretamente</div>
-          <div className="app-video-sub">Veja em poucos segundos a forma correta de aplicar o colírio sem encostar o frasco nos olhos.</div>
-        </div>
-        <div className="app-video-player"><video controls playsInline style={{ width:'100%', height:'100%', display:'block', objectFit:'cover' }} src="./video.mp4" /></div>
-        <div style={{padding:'10px 12px 0'}}>
-          <div className="app-video-tips-title">O que lembrar</div>
-          <div className="app-video-tips">
-            {['1 gota é suficiente','Evite encostar o frasco nos olhos','Feche suavemente após aplicar'].map((tip,i) => (
-              <div key={i} className="app-video-tip"><span className="app-video-tip-num">{i+1}</span><span>{tip}</span></div>
-            ))}
-          </div>
-        </div>
-        <div style={{padding:'10px 12px 12px'}}>
-          {videoWatched
-            ? <div className="app-care-done"><IcCheck /><span>Conteúdo visualizado</span></div>
-            : <button className="app-care-btn" onClick={() => setVideoWatched(true)}><IcCheck /> Marcar como assistido</button>
-          }
-        </div>
-      </div>
-    </>
-  )
-}
-
-// ─── TELA CONSULTA PACIENTE ───────────────────────────────────────────────────
-
-function ConsultaScreen({ day, goBack, completedCount, contentSeen }) {
-  return (
-    <>
-      <AppBar onBack={goBack} title="Próxima consulta" />
-      <div className="app-scroll">
-        <div style={{padding:'12px 12px 0'}}>
-          <div className="app-appt-card">
-            <div className="app-appt-icon"><IcCalendar size={20} color="#004d80" /></div>
-            <div className="app-appt-date">20 de maio · 10:30</div>
-            <div className="app-appt-place">Prata Oftalmologia</div>
-            <div className="app-appt-countdown">{day.nextAppointment}</div>
-          </div>
-          <div className="app-section-header" style={{paddingTop:12}}><span className="app-section-title">Antes do retorno</span></div>
-          <div className="app-appt-stats">
-            <div className="app-appt-stat"><span className="app-appt-val">{completedCount}/{day.totalTasks}</span><span className="app-appt-lbl">Cuidados feitos</span></div>
-            <div className="app-appt-stat"><span className="app-appt-val">{day.adherence}%</span><span className="app-appt-lbl">Adesão</span></div>
-            <div className="app-appt-stat"><span className="app-appt-val">{contentSeen}</span><span className="app-appt-lbl">Conteúdos vistos</span></div>
-          </div>
-          <div className="app-section-header" style={{paddingTop:4}}><span className="app-section-title">Prepare-se para o retorno</span></div>
-          {['Continue os colírios até o dia', 'Anote qualquer dúvida', 'Chegue 15 min antes'].map((item,i) => <div key={i} className="app-prep-item"><IcChevRight size={10} color="#004d80" /><span>{item}</span></div>)}
-        </div>
-      </div>
-    </>
-  )
-}
-
-// ─── TELA FAQ PACIENTE ────────────────────────────────────────────────────────
-
-function FAQScreen({ goBack, faqOpen, setFaqOpen }) {
-  return (
-    <>
-      <AppBar onBack={goBack} title="Dúvidas frequentes" />
-      <div className="app-scroll">
-        <div style={{padding:'10px 12px'}}>
-          {FAQ_ITEMS.map(item => (
-            <div key={item.id} className="app-faq-item">
-              <button className={`app-faq-q ${faqOpen===item.id?'open':''}`} onClick={() => setFaqOpen(faqOpen===item.id ? null : item.id)}>
-                <span>{item.q}</span><span className="app-faq-chevron">{faqOpen===item.id ? '∧' : '∨'}</span>
-              </button>
-              {faqOpen===item.id && <div className="app-faq-a">{item.a}</div>}
-            </div>
-          ))}
-        </div>
-      </div>
-    </>
-  )
-}
-
-// ─── TELA RETORNO PACIENTE ────────────────────────────────────────────────────
-
-function ReturnScreen({ day, completedCount, contentSeen }) {
-  const pct = Math.round((completedCount / day.totalTasks) * 100)
-  return (
-    <div className="app-screen-return">
-      <AppBar />
-      <div className="app-scroll">
-        <div style={{padding:'16px 14px'}}>
-          <div className="app-return-title">Sua jornada até aqui</div>
-          <div className="app-return-stats">
-            <div className="app-return-stat"><span className="app-return-val">{completedCount}/7</span><span className="app-return-label">Dias acompanhados</span></div>
-            <div className="app-return-stat"><span className="app-return-val">{day.adherence}%</span><span className="app-return-label">Adesão</span></div>
-            <div className="app-return-stat"><span className="app-return-val">{contentSeen}</span><span className="app-return-label">Conteúdos vistos</span></div>
-          </div>
-          <div className="app-return-appointment">
-            <IcCalendar color="#004d80" />
-            <div>
-              <div style={{fontSize:'0.65rem',fontWeight:600,color:'#1a2634'}}>Próxima consulta</div>
-              <div style={{fontSize:'0.65rem',fontWeight:700,color:'#004d80',marginTop:1}}>{day.nextAppointmentDate}</div>
-            </div>
-          </div>
-          <div className="app-return-progress">
-            <div className="app-return-progress-label"><span>Progresso da jornada</span><span>{pct}%</span></div>
-            <div className="app-return-progress-bar"><div className="app-return-progress-fill" style={{width:`${pct}%`}} /></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
-
 // ─── Ícones SVG ───────────────────────────────────────────────────────────────
 
 const svgProps = (size=16, color='currentColor') => ({
@@ -945,3 +1225,4 @@ function IcChevLeft({size=14}) { return <svg {...svgProps(size)}><polyline point
 function IcChevRight({size=10,color='currentColor'}) { return <svg {...svgProps(size,color)}><polyline points="9 18 15 12 9 6"/></svg> }
 function IcClinic({size=15}) { return <svg {...svgProps(size)}><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg> }
 function IcSearch({size=14,color='currentColor'}) { return <svg {...svgProps(size,color)}><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> }
+function IcMsg({size=16,color='currentColor'}) { return <svg {...svgProps(size,color)}><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> }
