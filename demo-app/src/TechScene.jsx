@@ -1,28 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import NeuralBackground from './NeuralBackground.jsx';
 import './demo.css';
 
 
 export default function TechScene() {
-  const [activeNode, setActiveNode] = useState(null);
-  const [pulseStep, setPulseStep] = useState(0);
-
-  // Auto-pulse animation loop
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setPulseStep((prev) => (prev >= 4 ? 0 : prev + 1));
-    }, 2000);
-    return () => clearInterval(timer);
-  }, []);
-
-  const handleNodeHover = (node) => {
-    setActiveNode(node);
-  };
-
-  const handleNodeLeave = () => {
-    setActiveNode(null);
-  };
-
   return (
     <div className="tech-scene-container">
       {/* Neural network animated background */}
@@ -36,121 +17,6 @@ export default function TechScene() {
           <p className="tech-subtitle">Uma arquitetura moderna conecta experiência, dados e operação em uma única plataforma.</p>
         </div>
 
-        {/* Interactive Architecture Diagram */}
-        <div className="tech-diagram-area">
-          <div className={`tech-diagram ${activeNode ? 'has-active' : ''}`}>
-            
-            {/* SVG Connections */}
-            <svg className="tech-connections" viewBox="0 0 800 700" preserveAspectRatio="xMidYMid meet">
-              <defs>
-                <filter id="cyan-glow" x="-20%" y="-20%" width="140%" height="140%">
-                  <feGaussianBlur stdDeviation="4" result="blur" />
-                  <feComposite in="SourceGraphic" in2="blur" operator="over" />
-                </filter>
-              </defs>
-
-              {/* Base structural lines */}
-              <path className={`tech-line ${activeNode === 'mobile' || activeNode === 'react' ? 'line-active' : ''}`} d="M400,60 L400,160" />
-              <path className={`tech-line ${activeNode === 'react' || activeNode === 'app' ? 'line-active' : ''}`} d="M400,220 L400,320" />
-              <path className={`tech-line ${activeNode === 'app' || activeNode === 'dados' ? 'line-active' : ''}`} d="M400,380 L300,480" />
-              <path className={`tech-line ${activeNode === 'app' || activeNode === 'api' ? 'line-active' : ''}`} d="M400,380 L500,480" />
-              <path className={`tech-line ${activeNode === 'dados' ? 'line-active' : ''}`} d="M300,540 L400,620" />
-              <path className={`tech-line ${activeNode === 'api' ? 'line-active' : ''}`} d="M500,540 L400,620" />
-
-              {/* Pulse Animations (Simulating data flow) */}
-              <circle className={`tech-pulse-dot ${pulseStep === 1 ? 'pulsing' : ''}`} cx="400" cy="110" r="5" filter="url(#cyan-glow)" />
-              <circle className={`tech-pulse-dot ${pulseStep === 2 ? 'pulsing' : ''}`} cx="400" cy="270" r="5" filter="url(#cyan-glow)" />
-              <circle className={`tech-pulse-dot ${pulseStep === 3 ? 'pulsing' : ''}`} cx="350" cy="430" r="5" filter="url(#cyan-glow)" />
-              <circle className={`tech-pulse-dot ${pulseStep === 4 ? 'pulsing' : ''}`} cx="350" cy="580" r="5" filter="url(#cyan-glow)" />
-            </svg>
-
-            {/* Nodes */}
-            <div 
-              className={`tech-node node-mobile ${activeNode === 'mobile' ? 'active' : ''}`} 
-              style={{ top: '30px', left: '50%' }}
-              onMouseEnter={() => handleNodeHover('mobile')}
-              onMouseLeave={handleNodeLeave}
-            >
-              <div className="node-core">PACIENTE</div>
-              <div className="node-tooltip">
-                <strong>MOBILE</strong>
-                <span>Experiência preparada para dispositivos móveis e distribuição digital.</span>
-              </div>
-            </div>
-
-            <div 
-              className={`tech-node node-react ${activeNode === 'react' ? 'active' : ''}`} 
-              style={{ top: '190px', left: '50%' }}
-              onMouseEnter={() => handleNodeHover('react')}
-              onMouseLeave={handleNodeLeave}
-            >
-              <div className="node-core">INTERFACE</div>
-              <div className="node-tooltip">
-                <strong>REACT</strong>
-                <span>Interfaces, componentes e estados interativos para Paciente e Clínica.</span>
-              </div>
-            </div>
-
-            <div 
-              className={`tech-node node-app ${activeNode === 'app' ? 'active' : ''}`} 
-              style={{ top: '350px', left: '50%' }}
-              onMouseEnter={() => handleNodeHover('app')}
-              onMouseLeave={handleNodeLeave}
-            >
-              <div className="node-core">PLATAFORMA</div>
-              <div className="node-tooltip">
-                <strong>APLICAÇÃO</strong>
-                <span>Regras, jornadas e comportamento do produto no núcleo central.</span>
-              </div>
-            </div>
-
-            <div 
-              className={`tech-node node-dados ${activeNode === 'dados' ? 'active' : ''}`} 
-              style={{ top: '510px', left: '37.5%' }}
-              onMouseEnter={() => handleNodeHover('dados')}
-              onMouseLeave={handleNodeLeave}
-            >
-              <div className="node-core">DADOS</div>
-              <div className="node-tooltip tooltip-left">
-                <strong>PERSISTÊNCIA</strong>
-                <span>Armazenamento de jornadas, atividades, conteúdos e comunicação.</span>
-              </div>
-            </div>
-
-            <div 
-              className={`tech-node node-api ${activeNode === 'api' ? 'active' : ''}`} 
-              style={{ top: '510px', left: '62.5%' }}
-              onMouseEnter={() => handleNodeHover('api')}
-              onMouseLeave={handleNodeLeave}
-            >
-              <div className="node-core">API</div>
-              <div className="node-tooltip tooltip-right">
-                <strong>COMUNICAÇÃO</strong>
-                <span>Integração de serviços entre interfaces e servidor seguro.</span>
-              </div>
-            </div>
-            
-            <div 
-              className="tech-node node-clinica"
-              style={{ top: '650px', left: '50%' }}
-            >
-              <div className="node-core">CLÍNICA</div>
-            </div>
-
-            {/* Helper Text for Pulse */}
-            <div className="tech-pulse-legend">
-              <div className="pulse-legend-track">
-                <span className={pulseStep === 1 ? 'hl' : ''}>CONFIRMAÇÃO</span>
-                <span className="arr">→</span>
-                <span className={pulseStep === 2 ? 'hl' : ''}>EVENTO</span>
-                <span className="arr">→</span>
-                <span className={pulseStep === 3 ? 'hl' : ''}>DADO</span>
-                <span className="arr">→</span>
-                <span className={pulseStep === 4 ? 'hl' : ''}>CLÍNICA</span>
-              </div>
-            </div>
-          </div>
-        </div>
 
         {/* Stack Split */}
         <div className="tech-stack-split">
