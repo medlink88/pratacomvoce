@@ -14,13 +14,8 @@
     <link rel="stylesheet" href="assets/css/components.css">
     <link rel="stylesheet" href="assets/css/animations.css">
     <link rel="stylesheet" href="assets/css/responsive.css">
-    <link rel="stylesheet" href="assets/css/cena11.css">
-    <link rel="stylesheet" href="assets/css/cena12.css">
-    <link rel="stylesheet" href="assets/css/cena13.css">
-    <link rel="stylesheet" href="assets/css/cena14.css">
-    <link rel="stylesheet" href="assets/css/cena15.css">
-    <link rel="stylesheet" href="assets/css/cena16.css">
-    <link rel="stylesheet" href="assets/css/cena17.css">
+    <link rel="stylesheet" href="assets/css/cena05.css">
+    <link rel="stylesheet" href="assets/css/cena06.css">
     <link rel="stylesheet" href="demo-island/demo-island.css">
 </head>
 <body>
@@ -157,822 +152,114 @@
     <!-- Cena 05 — Demo App React Island -->
     <div id="patient-demo-root"></div>
 
-    <!-- Cena 11 — Não é um app de lembretes -->
-    <section id="cena-11" class="scene c11-section c11-animate-on-scroll">
-        <div class="container c11-container">
-            <!-- Header -->
-            <div class="c11-header">
-                <span class="c11-eyebrow">O QUE ESTAMOS CONSTRUINDO</span>
-                <h2 class="c11-title">Não é um app de lembretes.</h2>
-                <p class="c11-subtitle">É uma camada de <em>continuidade</em> entre a consulta e o retorno.</p>
-                <p class="c11-desc">Um lembrete avisa que algo precisa acontecer. O Prata com Você organiza o que acontece antes, durante e depois desse momento.</p>
+    <!-- Cena 06 — Tecnologia (Será inserida aqui) -->
+    <section id="cena-tech">
+        <div id="tech-demo-root"></div>
+    </section>
+
+    <!-- Cena 05 — Parceria e Expansão -->
+    <section id="cena-05" class="scene c05-section c05-animate-on-scroll">
+        <div class="container c05-container">
+            <div class="c05-header">
+                <span class="c05-eyebrow">PARCERIA</span>
+                <h2 class="c05-title">Da Prata para outras clínicas.</h2>
+                <p class="c05-subtitle">O produto pode evoluir para uma plataforma oferecida a outros profissionais e clínicas, adaptando identidade, jornadas e conteúdos para cada operação.</p>
             </div>
 
-            <!-- Concept Central -->
-            <div class="c11-concept-quote">
-                <strong>O valor não está na notificação.</strong><br>
-                Está no contexto que conecta cada interação.
-            </div>
-
-            <!-- Comparison Area -->
-            <div class="c11-comparison">
-                
-                <!-- Lado A: Isolado -->
-                <div class="c11-side-a">
-                    <div class="c11-isolated-wrap">
-                        <div class="c11-frag f1">orientação</div>
-                        <div class="c11-frag f2">conteúdo</div>
-                        <div class="c11-isolated-card">
-                            <div class="iso-time">08:00</div>
-                            <div class="iso-title">💧 Colírio</div>
-                            <div class="iso-desc">Hora de aplicar seu colírio.</div>
-                            <div class="iso-btn">OK</div>
-                        </div>
-                        <div class="c11-frag f3">retorno</div>
-                        <div class="c11-frag f4">confirmação</div>
-                        <div class="c11-frag f5">dúvida</div>
-                    </div>
-                    <div class="c11-side-legend">Um evento. Um horário. Uma ação isolada.</div>
+            <div class="c05-main-content">
+                <div class="c05-number-block">
+                    <span class="c05-big-number">15%</span>
+                    <span class="c05-number-label">do faturamento líquido</span>
                 </div>
 
-                <!-- Lado B: Jornada Conectada -->
-                <div class="c11-side-b">
-                    <div class="c11-journey">
-                        <div class="c11-j-line"></div>
-                        
-                        <div class="c11-j-node" style="--delay: 1">
-                            <div class="c11-j-dot dot-consult"></div>
-                            <div class="c11-j-content">
-                                <span class="j-step">Consulta</span>
-                                <span class="j-meta">Ponto de partida</span>
-                            </div>
-                        </div>
-                        
-                        <div class="c11-j-node" style="--delay: 2">
-                            <div class="c11-j-dot dot-create"></div>
-                            <div class="c11-j-content">
-                                <span class="j-step">Jornada Criada</span>
-                                <span class="j-concept"><span class="j-num">01</span> <strong>ORIENTAR</strong>: A informação certa dentro da jornada.</span>
-                            </div>
-                        </div>
-
-                        <div class="c11-j-node" style="--delay: 3">
-                            <div class="c11-j-dot dot-action"></div>
-                            <div class="c11-j-content">
-                                <span class="j-step">Cuidados e Medicação</span>
-                                <span class="j-meta done">08:00 — Colírio programado</span>
-                                <span class="j-concept"><span class="j-num">02</span> <strong>LEMBRAR</strong>: O cuidado no momento programado.</span>
-                            </div>
-                        </div>
-
-                        <div class="c11-j-node" style="--delay: 4">
-                            <div class="c11-j-dot dot-confirm"></div>
-                            <div class="c11-j-content">
-                                <span class="j-step">Confirmações do Paciente</span>
-                                <span class="j-meta done">08:03 — ✓ Paciente confirmou</span>
-                                <span class="j-concept"><span class="j-num">03</span> <strong>REGISTRAR</strong>: A interação realizada pelo paciente.</span>
-                            </div>
-                        </div>
-                        
-                        <div class="c11-j-node" style="--delay: 5">
-                            <div class="c11-j-dot dot-content"></div>
-                            <div class="c11-j-content">
-                                <span class="j-step">Orientação e Conteúdo</span>
-                                <span class="j-meta done">10:40 — ✓ Conteúdo visualizado</span>
-                            </div>
-                        </div>
-
-                        <div class="c11-j-node" style="--delay: 6">
-                            <div class="c11-j-dot dot-clinic"></div>
-                            <div class="c11-j-content">
-                                <span class="j-step">Acompanhamento da Clínica</span>
-                                <span class="j-meta">Dashboard sincronizado em tempo real</span>
-                                <span class="j-concept"><span class="j-num">04</span> <strong>ACOMPANHAR</strong>: A clínica visualiza o andamento da jornada.</span>
-                            </div>
-                        </div>
-
-                        <div class="c11-j-node" style="--delay: 7">
-                            <div class="c11-j-dot dot-return"></div>
-                            <div class="c11-j-content">
-                                <span class="j-step">Retorno</span>
-                                <span class="j-meta">20 mai</span>
-                                <span class="j-concept"><span class="j-num">05</span> <strong>PREPARAR</strong>: Paciente e equipe chegam ao retorno com mais contexto.</span>
-                            </div>
-                        </div>
-                        
-                    </div>
-                    <div class="c11-side-legend legend-blue">Uma mesma jornada.</div>
+                <div class="c05-desc-block">
+                    <p class="c05-desc-text">O Dr. Tiago participa com 15% do faturamento líquido gerado pelos clientes incorporados através da parceria, tanto na implementação quanto nas mensalidades recorrentes.</p>
                 </div>
 
+                <div class="c05-flow-tags">
+                    <span class="c05-tag-highlight">IMPLEMENTAÇÃO</span>
+                    <span class="c05-tag-plus">+</span>
+                    <span class="c05-tag-highlight">MENSALIDADE RECORRENTE</span>
+                </div>
             </div>
 
-            <!-- Fechamento -->
-            <div class="c11-footer">
-                <h3 class="c11-footer-title">Do lembrete ao acompanhamento.</h3>
-                <p class="c11-footer-desc">Essa é a diferença entre uma função isolada e uma experiência contínua de cuidado.</p>
+            <div class="c05-white-label">
+                <span class="c05-wl-title">WHITE-LABEL</span>
+                <div class="c05-wl-items">
+                    <span>Identidade própria</span>
+                    <span class="c05-dot">·</span>
+                    <span>Jornadas próprias</span>
+                    <span class="c05-dot">·</span>
+                    <span>Conteúdos próprios</span>
+                    <span class="c05-dot">·</span>
+                    <span>Equipe própria</span>
+                </div>
+            </div>
+
+            <div class="c05-footer-note">
+                As condições de participação, atribuição dos clientes e apuração do faturamento líquido serão formalizadas em contrato.
             </div>
         </div>
     </section>
 
-    <!-- Cena 12 — Viável agora. Preparado para crescer. -->
-    <section id="cena-12" class="scene c12-section c12-animate-on-scroll">
-        <div class="container c12-container">
-            
-            <!-- Primeiro Bloco -->
-            <div class="c12-header">
-                <span class="c12-eyebrow">PRIMEIRA VERSÃO</span>
-                <h2 class="c12-title">Começar simples não significa construir de forma improvisada.</h2>
-            </div>
-            
-            <div class="c12-pillars">
-                <div class="c12-pillar">
-                    <h3>Jornada do Paciente</h3>
-                    <p>Cuidados, orientações, conteúdos e retorno organizados ao longo do tempo.</p>
-                </div>
-                <div class="c12-pillar">
-                    <h3>Interação e Registro</h3>
-                    <p>O paciente recebe, consulta e confirma ações dentro da própria jornada.</p>
-                </div>
-                <div class="c12-pillar">
-                    <h3>Visão da Clínica</h3>
-                    <p>A equipe acompanha o andamento e os registros gerados pelo paciente.</p>
-                </div>
+    <!-- Cena 06 — Investimento -->
+    <section id="cena-06" class="scene c06-section c06-animate-on-scroll">
+        <div class="container c06-container">
+            <div class="c06-header">
+                <span class="c06-eyebrow">INVESTIMENTO</span>
+                <h2 class="c06-title">Uma condição para cada formato de contratação.</h2>
             </div>
 
-            <!-- Arquitetura do Produto -->
-            <div class="c12-arch-wrapper">
-                <div class="c12-arch-flow">
-                    <div class="c12-arch-box">
-                        <div class="c12-box-title">Paciente</div>
-                        <div class="c12-box-desc">Maria Helena</div>
+            <div class="c06-cards-grid">
+                <!-- Card 1: À Vista -->
+                <div class="c06-card c06-card-highlight">
+                    <div class="c06-card-header">
+                        <span class="c06-card-label">01 — À VISTA</span>
+                        <span class="c06-card-badge">MELHOR CONDIÇÃO</span>
                     </div>
-                    <div class="c12-arch-arrow"></div>
-                    <div class="c12-arch-box">
-                        <div class="c12-box-title">Experiência Prata com Você</div>
-                        <div class="c12-box-desc">Orientações · Cuidados · Conteúdos</div>
+                    <div class="c06-card-price">
+                        <span class="c06-currency">R$</span>
+                        <span class="c06-amount">60.000</span>
                     </div>
-                    <div class="c12-arch-arrow"></div>
-                    <div class="c12-arch-box">
-                        <div class="c12-box-title">Registros da Jornada</div>
-                        <div class="c12-box-desc">Confirmações · Visualizações · Progresso</div>
-                    </div>
-                    <div class="c12-arch-arrow"></div>
-                    <div class="c12-arch-box">
-                        <div class="c12-box-title">Clínica</div>
-                        <div class="c12-box-desc">Acompanhamento · Pendências</div>
+                    <div class="c06-card-desc">
+                        Pagamento único.
                     </div>
                 </div>
 
-                <!-- Micro-demo integrada -->
-                <div class="c12-micro-demo">
-                    <div class="c12-md-title">Uma ação se torna informação</div>
-                    <div class="c12-md-step">08:00 — Colírio programado</div>
-                    <div class="c12-md-arrow">↓</div>
-                    <div class="c12-md-step done">08:03 — ✓ Maria confirmou</div>
-                    <div class="c12-md-arrow">↓</div>
-                    <div class="c12-md-step done">Clínica: ✓ Confirmação visualizada</div>
-                </div>
-            </div>
-
-            <!-- Seletor de Tecnologia -->
-            <div class="c12-toggle-wrap">
-                <div class="c12-toggle">
-                    <button class="c12-t-btn active" id="btn-prod">Produto</button>
-                    <button class="c12-t-btn" id="btn-tech">Tecnologia Aplicada →</button>
-                </div>
-            </div>
-
-            <!-- Visão Tecnologia (Oculta por padrão) -->
-            <div class="c12-tech-view" id="tech-view">
-                <div class="c12-tech-grid">
-                    
-                    <!-- Lado Esquerdo: Implementado -->
-                    <div>
-                        <div class="c12-tech-col-title">Implementado nesta demonstração <span class="badge">Protótipo Funcional</span></div>
-                        <div class="c12-tech-quote">“Aqui, o produto não foi apenas desenhado. Seu comportamento também foi prototipado.”</div>
-                        
-                        <div class="c12-stack">
-                            <span class="c12-s-item">HTML Semântico</span>
-                            <span class="c12-s-item">CSS Modular</span>
-                            <span class="c12-s-item">Vanilla JS</span>
-                            <span class="c12-s-item react">React Island</span>
-                            <span class="c12-s-item react">Vite Build</span>
-                        </div>
-
-                        <div class="c12-features">
-                            <div class="c12-f-item">Componentes reutilizáveis</div>
-                            <div class="c12-f-item">Estado compartilhado</div>
-                            <div class="c12-f-item">Interfaces responsivas</div>
-                            <div class="c12-f-item">Separação de responsabilidades</div>
-                            <div class="c12-f-item">Navegação e estados reais</div>
-                            <div class="c12-f-item">Build isolado e otimizado</div>
-                        </div>
+                <!-- Card 2: 2 Pagamentos -->
+                <div class="c06-card">
+                    <div class="c06-card-header">
+                        <span class="c06-card-label">02 — 2 PAGAMENTOS</span>
                     </div>
-
-                    <!-- Lado Direito: Produção -->
-                    <div>
-                        <div class="c12-tech-col-title">Próxima Camada de Produção <span class="badge badge-next">Evolução</span></div>
-                        <div class="c12-prod-list">
-                            <div class="c12-p-item">Autenticação</div>
-                            <div class="c12-p-item">Banco de dados</div>
-                            <div class="c12-p-item">API RESTful</div>
-                            <div class="c12-p-item">Permissões</div>
-                            <div class="c12-p-item">Persistência real</div>
-                            <div class="c12-p-item">Segurança / LGPD</div>
-                        </div>
-                        <div class="c12-prod-note">
-                            A demonstração valida a experiência e a lógica do produto.<br><br>
-                            A versão final receberá identidade, persistência de longo prazo e infraestrutura técnica para operar em escala médica.
-                        </div>
+                    <div class="c06-card-price c06-price-installments">
+                        <span class="c06-installments">2x de </span>
+                        <span class="c06-currency">R$</span>
+                        <span class="c06-amount">35.000</span>
                     </div>
-
-                </div>
-            </div>
-
-            <!-- Fechamento -->
-            <div class="c12-footer">
-                <h3 class="c12-footer-title">Escopo controlado hoje. Arquitetura preparada para amanhã.</h3>
-                <p class="c12-footer-desc">Primeiro validamos a jornada. Depois adicionamos as camadas necessárias para operar em produção.</p>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Cena 13 — Tecnologia que organiza. Medicina sob controle. -->
-    <section id="cena-13" class="scene c13-section c13-animate-on-scroll">
-        <div class="container c13-container">
-            
-            <!-- CABEÇALHO -->
-            <div class="c13-header">
-                <span class="c13-eyebrow">CONFIANÇA E GOVERNANÇA</span>
-                <h2 class="c13-title">A tecnologia organiza.<br>A equipe médica <em>orienta</em>.</h2>
-                <p class="c13-subtitle">Conteúdos, protocolos e orientações permanecem sob controle da clínica. A plataforma estrutura quando e como essas informações chegam ao paciente.</p>
-            </div>
-
-            <!-- BLOCO 1: CONTROLE CLÍNICO + TECNOLOGIA -->
-            <div class="c13-control-grid">
-                
-                <!-- Lado Esquerdo: Fluxo -->
-                <div class="c13-flow">
-                    <div class="c13-flow-box">
-                        <div class="c13-fb-title">EQUIPE MÉDICA</div>
-                        <div class="c13-fb-items">
-                            <span class="c13-fb-item">Define</span>
-                            <span class="c13-fb-item">Protocolos</span>
-                            <span class="c13-fb-item">Orientações</span>
-                        </div>
-                    </div>
-                    
-                    <div class="c13-flow-connector conn-1"></div>
-                    
-                    <div class="c13-flow-box">
-                        <div class="c13-fb-title" style="color: #004d80;">PRATA COM VOCÊ</div>
-                        <div class="c13-fb-items">
-                            <span class="c13-fb-item">Estrutura</span>
-                            <span class="c13-fb-item">Distribui</span>
-                            <span class="c13-fb-item">Registra</span>
-                        </div>
-                    </div>
-                    
-                    <div class="c13-flow-connector conn-2"></div>
-                    
-                    <div class="c13-flow-box">
-                        <div class="c13-fb-title">PACIENTE / CLÍNICA</div>
-                        <div class="c13-fb-items">
-                            <span class="c13-fb-item">Recebe e interage</span>
-                            <span class="c13-fb-item">Acompanha</span>
-                        </div>
+                    <div class="c06-card-desc">
+                        Total: R$ 70.000
                     </div>
                 </div>
 
-                <!-- Lado Direito: Frase e Checklist -->
-                <div class="c13-control-info">
-                    <div class="c13-quote-box">
-                        <h3 class="c13-qb-title">O aplicativo não substitui a decisão médica.</h3>
-                        <p class="c13-qb-desc">Ele cria continuidade para aquilo que a equipe decidiu orientar.</p>
+                <!-- Card 3: 5 Pagamentos -->
+                <div class="c06-card">
+                    <div class="c06-card-header">
+                        <span class="c06-card-label">03 — 5 PAGAMENTOS</span>
                     </div>
-
-                    <div class="c13-check-list">
-                        <div class="c13-cl-item">Orientações aprovadas pela equipe</div>
-                        <div class="c13-cl-item">Vídeos definidos pela clínica</div>
-                        <div class="c13-cl-item">Cuidados associados à jornada específica</div>
-                        <div class="c13-cl-item">Conteúdo programado por etapa do tratamento</div>
+                    <div class="c06-card-price c06-price-installments">
+                        <span class="c06-installments">5x de </span>
+                        <span class="c06-currency">R$</span>
+                        <span class="c06-amount">16.000</span>
+                    </div>
+                    <div class="c06-card-desc">
+                        Total: R$ 80.000
                     </div>
                 </div>
             </div>
 
-            <!-- DIVISOR -->
-            <div class="c13-divider">
-                <span class="c13-divider-text">DADOS E ACESSOS</span>
+            <div class="c06-footer">
+                Todas as condições contemplam o mesmo escopo de desenvolvimento.
             </div>
-
-            <!-- BLOCO 2: PRIVACIDADE E GOVERNANÇA -->
-            <div class="c13-gov-block">
-                
-                <div class="c13-gov-core">DADOS DA JORNADA</div>
-                
-                <div class="c13-gov-grid">
-                    <div class="c13-gov-item">
-                        <div class="c13-gov-icon">
-                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                        </div>
-                        <div class="c13-gov-title">Identidade</div>
-                        <div class="c13-gov-desc">Quem está acessando.</div>
-                    </div>
-                    
-                    <div class="c13-gov-item">
-                        <div class="c13-gov-icon">
-                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
-                        </div>
-                        <div class="c13-gov-title">Permissão</div>
-                        <div class="c13-gov-desc">O que cada perfil pode visualizar ou alterar.</div>
-                    </div>
-                    
-                    <div class="c13-gov-item">
-                        <div class="c13-gov-icon">
-                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                        </div>
-                        <div class="c13-gov-title">Proteção</div>
-                        <div class="c13-gov-desc">Como os dados devem ser armazenados e transmitidos.</div>
-                    </div>
-                    
-                    <div class="c13-gov-item">
-                        <div class="c13-gov-icon">
-                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
-                        </div>
-                        <div class="c13-gov-title">Rastreabilidade</div>
-                        <div class="c13-gov-desc">Registro das ações relevantes dentro da plataforma.</div>
-                    </div>
-                </div>
-
-                <div class="c13-prod-note">
-                    <div class="c13-pn-header">
-                        <span class="c13-pn-badge">LGPD — Requisito de produção</span>
-                    </div>
-                    <p class="c13-pn-text">Dados relacionados à saúde exigem tratamento cuidadoso. O protótipo valida a experiência, mas a versão de produção deverá incorporar os requisitos técnicos, jurídicos e operacionais aplicáveis.</p>
-                </div>
-
-            </div>
-
-            <!-- FECHAMENTO -->
-            <div class="c13-footer">
-                <h3 class="c13-footer-title">Mais tecnologia não significa menos controle.</h3>
-                <p class="c13-footer-desc">Significa estruturar melhor aquilo que a clínica já sabe que precisa entregar.</p>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Cena 14 — Da Prata para uma plataforma -->
-    <section id="cena-14" class="scene c14-section c14-animate-on-scroll">
-        <div class="container c14-container">
-            
-            <!-- CABEÇALHO -->
-            <div class="c14-header">
-                <span class="c14-eyebrow">POTENCIAL DE EXPANSÃO</span>
-                <h2 class="c14-title">Da experiência da Prata a uma <em>plataforma</em>.</h2>
-                <p class="c14-subtitle">Uma mesma base tecnológica pode organizar diferentes jornadas, conteúdos e operações sem perder a identidade de cada clínica.</p>
-            </div>
-
-            <!-- BLOCO 1: NÚCLEO E EXPANSÃO -->
-            <div class="c14-expansion-area">
-                <div class="c14-lines">
-                    <div class="c14-line-h"></div>
-                    <div class="c14-line-v"></div>
-                </div>
-                
-                <div class="c14-exp-grid">
-                    
-                    <div class="c14-node n-1">
-                        <div class="c14-node-title">Outras Jornadas</div>
-                        <div class="c14-node-desc">Pós-operatório, retorno programado, uso contínuo e educação.</div>
-                    </div>
-                    
-                    <div class="c14-node n-2">
-                        <div class="c14-node-title">White-label</div>
-                        <div class="c14-node-desc">Um mesmo núcleo. Experiências diferentes.</div>
-                        <div class="c14-wl-boxes">
-                            <div class="c14-wl-box primary"></div>
-                            <div class="c14-wl-box"></div>
-                            <div class="c14-wl-box"></div>
-                        </div>
-                    </div>
-
-                    <div class="c14-core">
-                        <div class="c14-core-title">PRATA COM VOCÊ</div>
-                        <div class="c14-core-desc">
-                            <span>Jornada</span> • <span>Conteúdo</span> • <span>Interações</span> • <span>Acompanhamento</span>
-                        </div>
-                    </div>
-
-                    <div class="c14-node n-3">
-                        <div class="c14-node-title">Multiclínica</div>
-                        <div class="c14-node-desc">Adaptação para outras operações com dados e equipes isoladas.</div>
-                    </div>
-
-                    <div class="c14-node n-4">
-                        <div class="c14-node-title">Parcerias Institucionais</div>
-                        <div class="c14-node-desc">Distribuição via redes médicas, hospitais ou sociedades.</div>
-                    </div>
-
-                </div>
-            </div>
-
-            <!-- DIVISOR: NEGÓCIO -->
-            <div class="c14-divider">
-                <span class="c14-divider-text">MODELO DE NEGÓCIO</span>
-                <h3 class="c14-divider-title">A tecnologia também pode se tornar um ativo comercial.</h3>
-            </div>
-
-            <!-- BLOCO 2: COMERCIAL COMPACTO -->
-            <div class="c14-business-area">
-                
-                <!-- Lado Esquerdo: Comparação -->
-                <div>
-                    <div class="c14-compare-title">Estrutura de valor</div>
-                    
-                    <div class="c14-comp-item">
-                        <div class="c14-ci-label">PROJETO SOB MEDIDA</div>
-                        <div class="c14-ci-flow">Desenvolvimento <span class="c14-ci-arr">→</span> implantação <span class="c14-ci-arr">→</span> operação específica</div>
-                    </div>
-                    
-                    <div class="c14-comp-item">
-                        <div class="c14-ci-label highlight">PRODUTO / PLATAFORMA</div>
-                        <div class="c14-ci-flow">Desenvolvimento <span class="c14-ci-arr">→</span> uso <span class="c14-ci-arr">→</span> evolução <span class="c14-ci-arr">→</span> novas operações <span class="c14-ci-arr">→</span> modelos recorrentes</div>
-                    </div>
-
-                    <div class="c14-comp-quote">
-                        O valor deixa de estar apenas no desenvolvimento e passa a existir também na tecnologia construída.
-                    </div>
-                </div>
-
-                <!-- Lado Direito: Modelos -->
-                <div>
-                    <div class="c14-models-title">Possíveis modelos comerciais</div>
-                    <div class="c14-models-grid">
-                        
-                        <div class="c14-model-box">
-                            <div class="c14-mb-title">Licenciamento</div>
-                            <div class="c14-mb-desc">Uso da plataforma por outras operações médicas.</div>
-                        </div>
-                        
-                        <div class="c14-model-box">
-                            <div class="c14-mb-title">Implementação</div>
-                            <div class="c14-mb-desc">Configuração inicial, jornadas e identidade da clínica.</div>
-                        </div>
-                        
-                        <div class="c14-model-box">
-                            <div class="c14-mb-title">Recorrência</div>
-                            <div class="c14-mb-desc">Cobrança mensal pela utilização contínua e manutenção.</div>
-                        </div>
-                        
-                        <div class="c14-model-box">
-                            <div class="c14-mb-title">Módulos</div>
-                            <div class="c14-mb-desc">Novas funcionalidades contratadas conforme a necessidade.</div>
-                        </div>
-
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- FECHAMENTO -->
-            <div class="c14-footer">
-                <div class="c14-f-main">Primeiro, uma experiência melhor para a Prata.</div>
-                <div class="c14-f-sub">Depois, a possibilidade de transformar essa tecnologia em plataforma.</div>
-                <div class="c14-f-tags">Jornadas • Clínicas • White-label • Parcerias • Receita recorrente</div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Cena 15 — De cliente a parceiro de produto -->
-    <section id="cena-15" class="scene c15-section c15-animate-on-scroll">
-        <div class="container c15-container">
-            
-            <!-- CABEÇALHO -->
-            <div class="c15-header">
-                <span class="c15-eyebrow">UMA POSSIBILIDADE DE PARCERIA</span>
-                <h2 class="c15-title">De cliente a parceiro de produto.</h2>
-                <p class="c15-subtitle">A plataforma nasce aplicada à realidade da Prata e pode evoluir para uma relação estratégica de expansão.</p>
-            </div>
-
-            <!-- BLOCO 1: COMPETÊNCIAS COMPLEMENTARES -->
-            <div class="c15-competences">
-                
-                <div class="c15-comp-box">
-                    <h4>Produto e Tecnologia</h4>
-                    <ul>
-                        <li>Estratégia de produto</li>
-                        <li>Experiência digital</li>
-                        <li>Evolução da plataforma</li>
-                        <li>Operação tecnológica</li>
-                    </ul>
-                </div>
-                
-                <div class="c15-comp-center">
-                    <div class="c15-cc-line"></div>
-                    <div class="c15-cc-core">A PLATAFORMA</div>
-                </div>
-
-                <div class="c15-comp-box">
-                    <h4>Conhecimento Clínico</h4>
-                    <ul>
-                        <li>Experiência médica</li>
-                        <li>Jornada do paciente</li>
-                        <li>Validação do contexto</li>
-                        <li>Leitura de mercado</li>
-                    </ul>
-                </div>
-
-            </div>
-
-            <!-- PERGUNTA CHAVE -->
-            <div class="c15-question">
-                <h3>E se a relação não terminasse na entrega do projeto?</h3>
-            </div>
-
-            <!-- BLOCO 2: POSSIBILIDADE SOCIETÁRIA -->
-            <div class="c15-society-card">
-                <div class="c15-sc-header">
-                    <span class="c15-sc-badge">POSSIBILIDADE ESTRATÉGICA</span>
-                    <h4>Participação no ativo.</h4>
-                    <p>Caso exista interesse de ambas as partes, pode ser discutida uma estrutura societária específica para a plataforma e sua expansão.</p>
-                </div>
-                
-                <div class="c15-sc-pillars">
-                    <div class="c15-sc-pillar">
-                        <h5>Produto</h5>
-                        <p>Tecnologia e propriedade intelectual.</p>
-                    </div>
-                    <div class="c15-sc-pillar">
-                        <h5>Contribuição</h5>
-                        <p>Produto, mercado e relacionamento.</p>
-                    </div>
-                    <div class="c15-sc-pillar">
-                        <h5>Participação</h5>
-                        <p>Modelo societário a definir.</p>
-                    </div>
-                </div>
-                
-                <!-- Nota Estratégica -->
-                <div class="c15-strategic-note">
-                    <span class="c15-sn-title">DESENVOLVIMENTO ≠ PARTICIPAÇÃO SOCIETÁRIA</span>
-                    <span class="c15-sn-desc">São dimensões independentes da proposta e seriam negociadas separadamente.</span>
-                </div>
-            </div>
-
-            <!-- FECHAMENTO -->
-            <div class="c15-footer">
-                <h3 class="c15-f-main">Não apenas construir <em>para</em> a Prata.</h3>
-                <h3 class="c15-f-main">Existe a possibilidade de construir <em>com</em> a Prata.</h3>
-                <p class="c15-f-sub">O formato, responsabilidades e participação seriam definidos em uma etapa própria de negociação.</p>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Cena 16 — Do conceito ao produto -->
-    <section id="cena-16" class="scene c16-section c16-animate-on-scroll">
-        <div class="container c16-container">
-            
-            <!-- CABEÇALHO -->
-            <div class="c16-header">
-                <span class="c16-eyebrow">ESCOPO DE DESENVOLVIMENTO</span>
-                <h2 class="c16-title">Do conceito ao produto.</h2>
-                <p class="c16-subtitle">A experiência demonstrada se transforma em uma plataforma operacional conectando paciente, clínica, conteúdo e dados da jornada.</p>
-            </div>
-
-            <!-- CAMADA 1: EXPERIÊNCIAS CONECTADAS -->
-            <div class="c16-scope-grid">
-                
-                <!-- PACIENTE -->
-                <div class="c16-box" data-num="01">
-                    <div class="c16-box-content">
-                        <h3>Prata com Você</h3>
-                        <p class="c16-box-desc">A jornada do cuidado acessível ao paciente em uma experiência simples e organizada.</p>
-                        
-                        <div class="c16-list">
-                            <div class="c16-list-item">Acesso individual à jornada</div>
-                            <div class="c16-list-item">Cuidados programados</div>
-                            <div class="c16-list-item">Medicações e horários</div>
-                            <div class="c16-list-item">Confirmações de realização</div>
-                            <div class="c16-list-item">Conteúdos e vídeos orientativos</div>
-                            <div class="c16-list-item">Orientações por etapa</div>
-                            <div class="c16-list-item">Acompanhamento do progresso</div>
-                            <div class="c16-list-item">Próxima consulta / retorno</div>
-                            <div class="c16-list-item">Dúvidas frequentes e histórico</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- JORNADA (CONECTOR) -->
-                <div class="c16-connector">
-                    <div class="c16-conn-arrows">⇄</div>
-                    <div class="c16-conn-badge">JORNADA COMPARTILHADA</div>
-                    <div class="c16-conn-arrows">⇄</div>
-                </div>
-
-                <!-- CLÍNICA -->
-                <div class="c16-box" data-num="02">
-                    <div class="c16-box-content">
-                        <h3>Painel de acompanhamento</h3>
-                        <p class="c16-box-desc">Uma visão organizada das jornadas em andamento e das interações registradas.</p>
-                        
-                        <div class="c16-list">
-                            <div class="c16-list-item">Pacientes em acompanhamento</div>
-                            <div class="c16-list-item">Visão consolidada da jornada</div>
-                            <div class="c16-list-item">Confirmações do paciente</div>
-                            <div class="c16-list-item">Pendências da jornada</div>
-                            <div class="c16-list-item">Progresso atualizado</div>
-                            
-                            <div class="c16-list-sub">Gestão (Produto)</div>
-                            <div class="c16-list-item">Organização de conteúdos e etapas</div>
-                            <div class="c16-list-item">Regras operacionais</div>
-                            <div class="c16-list-item">Usuários autorizados da clínica</div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- CAMADA 2: PLATAFORMA E INFRAESTRUTURA -->
-            <div class="c16-infra-block">
-                <div class="c16-infra-header">
-                    <div>
-                        <h3 class="c16-infra-title">A camada que faz tudo funcionar. (03)</h3>
-                    </div>
-                    <div class="c16-infra-strip">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-                        <span>Mobile</span>
-                        <span style="color: #cbd5e1;">|</span>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-                        <span>Desktop Responsivo</span>
-                    </div>
-                </div>
-
-                <div class="c16-infra-grid">
-                    <div class="c16-infra-item">
-                        <h4>Identidade e Acesso</h4>
-                        <p class="c16-infra-p">Autenticação, usuários, perfis e permissões.</p>
-                    </div>
-                    <div class="c16-infra-item">
-                        <h4>Dados</h4>
-                        <p class="c16-infra-p">Banco de dados, persistência e registros de atividades.</p>
-                    </div>
-                    <div class="c16-infra-item">
-                        <h4>Aplicação</h4>
-                        <p class="c16-infra-p">Backend, regras da plataforma e comunicação (APIs).</p>
-                    </div>
-                    <div class="c16-infra-item">
-                        <h4>Conteúdo</h4>
-                        <p class="c16-infra-p">Armazenamento, vídeos e organização de materiais.</p>
-                    </div>
-                    <div class="c16-infra-item">
-                        <h4>Operação</h4>
-                        <p class="c16-infra-p">Logs, rastreabilidade, monitoramento e erros.</p>
-                    </div>
-                    <div class="c16-infra-item">
-                        <h4>Segurança</h4>
-                        <p class="c16-infra-p">Proteção de dados e medidas técnicas de produção.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- DEMO VS PRODUÇÃO -->
-            <div class="c16-compare-block">
-                <div class="c16-comp-box">
-                    <h4>DEMONSTRAÇÃO ATUAL</h4>
-                    <p>Experiência e comportamento do produto já materializados.</p>
-                </div>
-                <div class="c16-comp-arr">→</div>
-                <div class="c16-comp-box">
-                    <h4 style="color: #004d80;">PRODUTO EM OPERAÇÃO</h4>
-                    <p>A mesma experiência sustentada por usuários, dados persistentes, infraestrutura e controles de produção.</p>
-                </div>
-            </div>
-
-            <!-- TIMELINE DE DESENVOLVIMENTO -->
-            <div class="c16-timeline-wrap">
-                <div class="c16-tl-title">Etapas de Desenvolvimento</div>
-                <div class="c16-timeline">
-                    
-                    <div class="c16-tl-step">
-                        <div class="c16-tl-num">01</div>
-                        <div class="c16-tl-name">Arquitetura</div>
-                        <div class="c16-tl-desc">Definição técnica e estrutura.</div>
-                    </div>
-                    <div class="c16-tl-arrow">→</div>
-                    
-                    <div class="c16-tl-step">
-                        <div class="c16-tl-num">02</div>
-                        <div class="c16-tl-name">Produto</div>
-                        <div class="c16-tl-desc">Interfaces paciente, clínica e gestão.</div>
-                    </div>
-                    <div class="c16-tl-arrow">→</div>
-                    
-                    <div class="c16-tl-step">
-                        <div class="c16-tl-num">03</div>
-                        <div class="c16-tl-name">Backend e dados</div>
-                        <div class="c16-tl-desc">Persistência, regras e usuários.</div>
-                    </div>
-                    <div class="c16-tl-arrow">→</div>
-                    
-                    <div class="c16-tl-step">
-                        <div class="c16-tl-num">04</div>
-                        <div class="c16-tl-name">Integração</div>
-                        <div class="c16-tl-desc">Conexão de fluxos.</div>
-                    </div>
-                    <div class="c16-tl-arrow">→</div>
-                    
-                    <div class="c16-tl-step">
-                        <div class="c16-tl-num">05</div>
-                        <div class="c16-tl-name">Testes</div>
-                        <div class="c16-tl-desc">Estabilidade e responsividade.</div>
-                    </div>
-                    <div class="c16-tl-arrow">→</div>
-                    
-                    <div class="c16-tl-step">
-                        <div class="c16-tl-num">06</div>
-                        <div class="c16-tl-name">Publicação</div>
-                        <div class="c16-tl-desc">Operação em ambiente de produção.</div>
-                    </div>
-
-                </div>
-            </div>
-
-            <!-- FECHAMENTO -->
-            <div class="c16-footer">
-                <h3 class="c16-footer-title">Uma única plataforma. Duas experiências conectadas.</h3>
-                <p class="c16-footer-desc">Paciente e clínica operando sobre a mesma jornada, sustentados por uma estrutura preparada para a operação real.</p>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Cena 17 — Investimento -->
-    <section id="cena-17" class="scene c17-section c17-animate-on-scroll">
-        <div class="container c17-container">
-            
-            <!-- CABEÇALHO -->
-            <div class="c17-header">
-                <span class="c17-eyebrow">INVESTIMENTO</span>
-                <h2 class="c17-title">Transformar a experiência em produto.</h2>
-                <p class="c17-subtitle">Desenvolvimento da plataforma Prata com Você conforme o escopo apresentado.</p>
-            </div>
-
-            <!-- VALOR DE REFERÊNCIA (ÂNCORA) -->
-            <div class="c17-anchor-block">
-                <span class="c17-anchor-label">INVESTIMENTO DE REFERÊNCIA</span>
-                <div class="c17-anchor-value">R$ 80.000</div>
-            </div>
-
-            <div class="c17-divider"></div>
-
-            <!-- CONDIÇÕES DE CONTRATAÇÃO -->
-            <div class="c17-conditions-block">
-                <div class="c17-conditions-grid">
-                    
-                    <!-- Condição 1: Pagamento Integral -->
-                    <div class="c17-cond-item highlight">
-                        <div class="c17-badge-highlight">Melhor condição</div>
-                        <div class="c17-ci-title">Pagamento Integral</div>
-                        <div class="c17-ci-value">R$ 60.000</div>
-                        <div class="c17-ci-sub">À vista</div>
-                    </div>
-
-                    <!-- Condição 2: 2 Pagamentos -->
-                    <div class="c17-cond-item">
-                        <div class="c17-ci-title">2 Pagamentos</div>
-                        <div class="c17-ci-value">2 × R$ 32.000</div>
-                        <div class="c17-ci-sub">Total: <span class="c17-ci-total">R$ 64.000</span></div>
-                    </div>
-
-                    <!-- Condição 3: 3 Pagamentos -->
-                    <div class="c17-cond-item">
-                        <div class="c17-ci-title">3 Pagamentos</div>
-                        <div class="c17-ci-value">3 × R$ 22.000</div>
-                        <div class="c17-ci-sub">Total: <span class="c17-ci-total">R$ 66.000</span></div>
-                    </div>
-
-                    <!-- Condição 4: Cartão -->
-                    <div class="c17-cond-item">
-                        <div class="c17-ci-title">Cartão de Crédito</div>
-                        <div class="c17-ci-value">10 × R$ 8.000</div>
-                        <div class="c17-ci-sub">Total: <span class="c17-ci-total">R$ 80.000</span></div>
-                    </div>
-
-                </div>
-                
-                <p class="c17-conditions-note">Todas as condições correspondem ao mesmo escopo de desenvolvimento apresentado anteriormente.</p>
-            </div>
-
-            <!-- NOTA SOCIETÁRIA COMPACTA -->
-            <div class="c17-society-note">
-                <div class="c17-sn-title">Desenvolvimento e participação societária são dimensões independentes.</div>
-                <div class="c17-sn-text">Uma eventual participação na expansão da plataforma será objeto de negociação própria.</div>
-            </div>
-
         </div>
     </section>
 

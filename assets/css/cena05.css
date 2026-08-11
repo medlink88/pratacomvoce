@@ -1,0 +1,203 @@
+/* ==========================================================================
+   CENA 05 — PARCERIA E EXPANSÃO
+   ========================================================================== */
+
+.c05-section {
+    background: linear-gradient(180deg, #07111F 0%, #0c1524 50%, #0f172a 100%);
+    padding: 120px 0;
+    color: #f8fafc;
+    position: relative;
+    border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.c05-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Header */
+.c05-header {
+    text-align: center;
+    margin-bottom: 80px;
+    max-width: 700px;
+}
+
+.c05-eyebrow {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #94a3b8;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+.c05-title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 400;
+    margin-bottom: 24px;
+    color: #ffffff;
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+}
+
+.c05-subtitle {
+    font-size: 1.15rem;
+    color: #cbd5e1;
+    line-height: 1.6;
+}
+
+/* Main Content: 15% Block */
+.c05-main-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 80px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 32px;
+    padding: 60px 40px;
+    width: 100%;
+    max-width: 800px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+}
+
+.c05-number-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.c05-big-number {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(6rem, 15vw, 12rem);
+    font-weight: 600;
+    line-height: 1;
+    background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 16px;
+}
+
+.c05-number-label {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #94a3b8;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.c05-desc-block {
+    max-width: 600px;
+    margin-bottom: 40px;
+}
+
+.c05-desc-text {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #e2e8f0;
+}
+
+.c05-flow-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+
+.c05-tag-highlight {
+    background: rgba(0, 153, 204, 0.1);
+    color: #0099cc;
+    border: 1px solid rgba(0, 153, 204, 0.3);
+    padding: 12px 24px;
+    border-radius: 99px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+}
+
+.c05-tag-plus {
+    color: #64748b;
+    font-size: 1.2rem;
+    font-weight: 300;
+}
+
+/* White-Label Compact Block */
+.c05-white-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 80px;
+    text-align: center;
+}
+
+.c05-wl-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: #64748b;
+    margin-bottom: 16px;
+}
+
+.c05-wl-items {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: #94a3b8;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.c05-dot {
+    color: #334155;
+    font-weight: 700;
+}
+
+/* Footer Note */
+.c05-footer-note {
+    font-size: 0.85rem;
+    color: #475569;
+    max-width: 600px;
+    text-align: center;
+    line-height: 1.5;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding-top: 32px;
+}
+
+/* Animations */
+.c05-animate-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.c05-animate-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .c05-main-content {
+        padding: 40px 20px;
+        border-radius: 24px;
+    }
+    
+    .c05-flow-tags {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .c05-tag-plus {
+        display: none;
+    }
+}
