@@ -321,9 +321,9 @@
 @media (max-width: 800px) {
   .d-dash-body { grid-template-columns: 1fr; }
   .d-dash-sidebar { border-right: none; border-bottom: 1px solid rgba(0,0,0,0.05); }
-  .d-dash-plist { flex-direction: row; overflow-x: auto; padding-bottom: 8px; }
-  .d-dash-pcard { border-bottom: none; border-left: none; padding: 12px; min-width: 200px; }
-  .d-dash-pcard.active { border-bottom: 3px solid #004d80; }
+  .d-dash-plist { flex-direction: column; padding-bottom: 8px; }
+  .d-dash-pcard { border-bottom: 1px solid rgba(0,0,0,0.03); border-left: none; padding: 12px 20px; min-width: 100%; }
+  .d-dash-pcard.active { border-left: 3px solid #004d80; }
   .d-dash-grid { grid-template-columns: 1fr; }
 }
 
@@ -412,6 +412,21 @@
     justify-content: space-between;
   }
   
+  .d-dash-overview {
+    padding: 0 20px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+  .d-dash-ov-item {
+    margin-right: 20px;
+    border-right: none;
+  }
+  
+  .d-dash-filters {
+    padding: 12px 20px;
+    flex-wrap: wrap;
+  }
+  
   .d-dash-main {
     padding: 20px;
   }
@@ -425,11 +440,14 @@
   .d-dash-minis {
     width: 100%;
     justify-content: space-between;
+    flex-wrap: wrap;
   }
   
   .d-dash-mini {
     flex: 1;
+    min-width: 45%;
     padding: 10px;
+    margin-bottom: 8px;
   }
 }
 
